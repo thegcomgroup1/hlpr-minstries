@@ -18,7 +18,7 @@ describe("production SSR module compatibility", () => {
     await server?.close();
   });
 
-  it.each(["/preview", "/blog", "/blog/church-website-cost-2026"])(
+  it.each(["/preview", "/pricing", "/blog", "/blog/church-website-cost-2026"])(
     "loads and renders %s with page metadata",
     async (location) => {
       const { SsrApp } = await server.ssrLoadModule("/src/ssr.tsx");

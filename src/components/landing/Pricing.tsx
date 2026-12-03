@@ -8,7 +8,7 @@ import {
 import { CtaButton } from "./CtaButton";
 import { cn } from "@/lib/utils";
 
-export const Pricing = () => {
+export const Pricing = ({ showComparisonLink = true }: { showComparisonLink?: boolean }) => {
   return (
     <section id="pricing" className="py-20 sm:py-28 bg-gradient-cream">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
@@ -99,6 +99,17 @@ export const Pricing = () => {
         <p className="mt-4 max-w-3xl mx-auto text-center text-sm text-brand-navy-soft leading-relaxed">
           {PRICING_CROSSSELL}
         </p>
+
+        {showComparisonLink && (
+          <p className="mt-6 text-center text-sm">
+            <a
+              href="/pricing"
+              className="font-semibold text-brand-blue underline underline-offset-4 transition-colors hover:text-brand-blue-deep"
+            >
+              Compare our plans with DIY tools and agencies →
+            </a>
+          </p>
+        )}
       </div>
     </section>
   );

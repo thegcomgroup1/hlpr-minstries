@@ -13,6 +13,7 @@ import Terms from "./pages/Terms.tsx";
 import Blog from "./pages/Blog.tsx";
 import BlogPost from "./pages/BlogPost.tsx";
 import Preview from "./pages/Preview.tsx";
+import PricingPage from "./pages/PricingPage.tsx";
 import SeoDashboard from "./pages/admin/SeoDashboard.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
@@ -36,6 +37,7 @@ const App = () => {
             <Route path="/" element={<Index />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
+            <Route path="/pricing" element={<PricingPage />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/preview" element={<Preview />} />

@@ -17,7 +17,7 @@ export const BUSINESS = {
 
 export const NAV_LINKS = [
   { label: "Portfolio", href: "/#portfolio" },
-  { label: "Packages", href: "/#pricing" },
+  { label: "Pricing", href: "/pricing" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Founder", href: "/#founder" },
   { label: "FAQ", href: "/#faq" },
@@ -351,6 +351,48 @@ export const PRICING_TERMS =
 
 export const PRICING_CROSSSELL =
   "After your site is live, we also offer email marketing retainers for ministries ready to grow their audience digitally. Ask about it on your walkthrough call.";
+
+export const PRICING_COMPARISON = [
+  {
+    name: "DIY website builders",
+    eyebrow: "Do it yourself",
+    price: "$15–$30/month",
+    priceNote: "Typically $200–$500 for year one, including a domain.",
+    featured: false,
+    details: [
+      { label: "Your time", value: "Budget 20–40 hours to learn the tool and build the site." },
+      { label: "Design", value: "A template you choose, customize, and maintain yourself." },
+      { label: "After launch", value: "You handle updates, hosting settings, and anything that breaks." },
+    ],
+    bestFor: "Very small churches with a limited budget and someone who has time to own the website.",
+  },
+  {
+    name: "HLPR for Ministries",
+    eyebrow: "Done for you",
+    price: "$57–$349/month",
+    priceNote: "Plus a $500–$1,500 one-time build, with payment splits available.",
+    featured: true,
+    details: [
+      { label: "Your time", value: "About 2–3 hours total, starting with a free homepage preview." },
+      { label: "Design", value: "Custom for your ministry, launched within 14 days of approval." },
+      { label: "After launch", value: "Hosting, security, backups, and content updates are included." },
+    ],
+    bestFor: "Churches and ministries that want a custom site without adding website work to a staff member or volunteer.",
+  },
+  {
+    name: "Traditional agencies",
+    eyebrow: "Large custom project",
+    price: "$8,000–$25,000",
+    priceNote: "Plus typically $2,000–$5,000 a year for maintenance.",
+    featured: false,
+    details: [
+      { label: "Your time", value: "A longer discovery and approval process, often across several stakeholders." },
+      { label: "Design", value: "Custom strategy, design, and development, often over 8–16 weeks." },
+      { label: "After launch", value: "Hosting, updates, and support are commonly separate services." },
+    ],
+    bestFor: "Large or multi-campus churches with broader brand requirements and staff to manage the process.",
+  },
+];
 
 export const FUD_ITEMS = [
   { icon: "gift", label: "Homepage built before you pay" },

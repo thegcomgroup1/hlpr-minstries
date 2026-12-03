@@ -61,6 +61,8 @@ Brand strategy, custom design, photography, bespoke build.
 
 We sit in category three. Here are our actual numbers so you can compare them against anything else you're looking at.
 
+[See the full plan breakdown and compare HLPR with DIY tools and agencies →](/pricing)
+
 **Foundation — $500 build, then $57/month.** We build the site and we run it. Updates, hosting, changes, all of it. You never log in unless you want to.
 
 **Growth — $750 build, then $147/month.** Everything in Foundation, plus we run your social. Twelve branded graphics a month across Facebook and Instagram, batched for your approval.

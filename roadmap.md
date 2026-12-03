@@ -4,3 +4,7 @@
 - [x] Put matching free-preview buttons directly below the video and lower on the page.
 - [x] Verify desktop and phone layouts and click-to-play behavior.
 - [x] Use the uploaded hybrid video cover on the homepage and preview page.
+- [x] Build the dedicated pricing page with current plans and an options comparison.
+- [x] Link pricing from the homepage and church website cost article.
+- [x] Add pricing to pre-rendering and the sitemap.
+- [x] Test pricing details and verify desktop and mobile layouts.
