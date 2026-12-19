@@ -106,3 +106,16 @@ describe("site claim buttons", () => {
     expect(GHL_CHECKOUT_FALLBACK_URL).toBe("https://links.hlpr.io/preview/tqkUghwJ2z6aVo48DmCL");
   });
 });
+
+describe("checkout environment", () => {
+  it("takes test payments with a test token and real payments with a live token", async () => {
+    const { environmentForToken } = await import("@/lib/stripe");
+    expect(environmentForToken("pk_test_abc")).toBe("sandbox");
+    expect(environmentForToken("pk_live_abc")).toBe("live");
+  });
+  it("stays closed without a recognised token", async () => {
+    const { environmentForToken } = await import("@/lib/stripe");
+    expect(environmentForToken(undefined)).toBeNull();
+    expect(environmentForToken("sk_live_abc")).toBeNull();
+  });
+});

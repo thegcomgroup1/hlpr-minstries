@@ -29,7 +29,7 @@ import {
   type FieldName,
   type PlanId,
 } from "@/lib/checkout";
-import { getStripeEnvironment, isTestCheckoutAvailable } from "@/lib/stripe";
+import { getStripeEnvironment, isCheckoutAvailable } from "@/lib/stripe";
 import { cn } from "@/lib/utils";
 
 // What the visitor typed survives a refresh or a trip to the pricing page.
@@ -330,7 +330,7 @@ const Checkout = () => {
     </Helmet>
   );
 
-  if (!isTestCheckoutAvailable()) {
+  if (!isCheckoutAvailable()) {
     return (
       <div className="min-h-screen bg-background">
         {head}

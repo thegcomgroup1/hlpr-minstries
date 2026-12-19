@@ -26,6 +26,6 @@ export type PlanId = keyof typeof PLANS;
 
 export const planFor = (id: PlanId, legacy: boolean) => (legacy ? LEGACY_PLANS : PLANS)[id];
 
-// Go-live switch. Checkout only runs in the test environment until HLPR
-// approves taking real payments; flip this only as part of that go-live.
-export const LIVE_CHECKOUT_ENABLED = false;
+// Go-live switch. HLPR approved real payments on 2026-12-19; set this to
+// false to refuse real payments again without touching the test checkout.
+export const LIVE_CHECKOUT_ENABLED = true;

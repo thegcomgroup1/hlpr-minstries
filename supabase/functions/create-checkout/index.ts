@@ -92,6 +92,12 @@ Deno.serve(async (req) => {
     if (price.unit_amount !== plan.firstYear * 100) {
       throw new Error(`Price ${plan.priceId} is ${price.unit_amount}, expected ${plan.firstYear * 100}`);
     }
+    // The month-13 price is only used after payment, when the drop is
+    // scheduled. Refuse to take a payment that could not get its price drop.
+    const later = await stripe.prices.list({ lookup_keys: [plan.laterPriceId] });
+    if (later.data[0]?.unit_amount !== plan.later * 100) {
+      throw new Error(`Price ${plan.laterPriceId} is ${later.data[0]?.unit_amount ?? "missing"}, expected ${plan.later * 100}`);
+    }
 
     // Everything HLPR needs to honor the board refund travels with the
     // subscription. The month-13 price drop is scheduled once payment succeeds.

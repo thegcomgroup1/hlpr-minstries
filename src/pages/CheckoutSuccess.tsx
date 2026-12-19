@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { CheckoutHeader } from "@/components/checkout/CheckoutHeader";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import { BUSINESS } from "@/lib/content";
-import { getStripeEnvironment, isTestCheckoutAvailable } from "@/lib/stripe";
+import { getStripeEnvironment, isCheckoutAvailable } from "@/lib/stripe";
 import { CHECKOUT_STORAGE_KEY } from "./Checkout";
 
 interface VerifiedCheckout {
@@ -39,7 +39,7 @@ const money = (cents: number | null, currency: string | null) =>
 const CheckoutSuccess = () => {
   const [searchParams] = useSearchParams();
   const sessionId = searchParams.get("session_id");
-  const available = isTestCheckoutAvailable();
+  const available = isCheckoutAvailable();
 
   // The payment is confirmed with the payment system on the server.
   // Landing on this page proves nothing by itself, and asking again on a
