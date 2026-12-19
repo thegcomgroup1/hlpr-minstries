@@ -4,7 +4,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { StaticRouter } from "react-router-dom/server";
 import { describe, expect, it } from "vitest";
 import PricingPage from "@/pages/PricingPage";
-import { FAQS } from "@/lib/content";
+import { CHECKOUT_URL, FAQS } from "@/lib/content";
 
 const renderPage = () =>
   renderToString(
@@ -39,7 +39,7 @@ describe("pricing page", () => {
     const markup = renderPage();
     expect(markup).toContain(`Claim ${name} — ${intro}/mo`);
     expect(markup).toContain(`then ${later}/mo`);
-    expect(markup).toContain(`Your price drops to ${later}/mo after month 12`);
+    expect(markup).toContain(`HLPR manually switches your plan to ${later}/mo from month 13`);
     expect(markup).toContain(included);
   });
 
@@ -48,21 +48,24 @@ describe("pricing page", () => {
     expect(markup).toContain("Build included — no separate build fee");
     expect(markup).not.toContain("one-time build");
     expect(markup).toContain("$107–$499/month");
-    expect(markup).toContain("then $57–$349/month");
+    expect(markup).toContain("HLPR manually switches your plan to $57–$349/month");
+    expect(markup).not.toContain("automatically");
   });
 
-  it("sends every claim button to the checkout placeholder and marks Growth as recommended", () => {
+  it("sends every claim button to the live checkout and marks Growth as recommended", () => {
     const markup = renderPage();
     const claimLinks = [...markup.matchAll(/<a href="([^"]*)"[^>]*aria-label="Claim [^"]*"/g)];
     expect(claimLinks.length).toBeGreaterThanOrEqual(5);
-    for (const [, href] of claimLinks) expect(href).toBe("/pricing#checkout");
+    for (const [, href] of claimLinks) expect(href).toBe(CHECKOUT_URL);
     expect(markup).toContain('id="checkout"');
     expect(markup.match(/Recommended/g)).toHaveLength(1);
   });
 
-  it("offers a refund when the board does not approve", () => {
+  it("states the exact board-pending checkout refund terms", () => {
     const refund = FAQS.find((f) => f.q === "What if our board doesn't approve?");
-    expect(refund?.a).toContain("refund");
+    expect(refund?.a).toBe(
+      "At checkout, if board approval is pending, check the board-pending box and provide the board vote date (7-45 days from checkout) and a board contact. If the board votes no on or before that board vote date, HLPR cancels and refunds in full all amounts paid under that checkout."
+    );
   });
 
   it("shows the published DIY and agency comparison ranges", () => {

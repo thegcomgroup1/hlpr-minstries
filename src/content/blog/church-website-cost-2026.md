@@ -45,7 +45,7 @@ Design, hosting, updates, and ongoing changes bundled together. You never touch 
 
 **Honest take:** This is the right answer for most churches between fifty and a thousand people. You get a site that stays current, and the volunteer who inherited the website gets their evenings back.
 
-The pricing inside this category varies more than the range suggests, because providers handle the cost of the build differently. A flat-monthly provider at $300/month costs you $3,600 in year one and $3,600 again every year after. A provider who charges for the build up front costs more on day one and less every year that follows. A third approach, the one we use, includes the build in a higher monthly price for the first year and then drops it. None of these is wrong. They suit different budgets.
+The pricing inside this category varies more than the range suggests, because providers handle the cost of the build differently. A flat-monthly provider at $300/month costs you $3,600 in year one and $3,600 again every year after. A provider who charges for the build up front costs more on day one and less every year that follows. A third approach, the one we use, includes the build in a higher monthly price for the first year, then HLPR manually switches the plan to the lower rate from month 13. None of these is wrong. They suit different budgets.
 
 If your church budgets annually and hates surprises, a monthly plan with no separate build fee is easier to approve. Just check what the price does after year one.
 
@@ -71,7 +71,7 @@ We sit in category three. Here are our actual numbers so you can compare them ag
 
 Year one on Growth comes to $2,628. Year two is $1,764. Compare that to a pure-monthly service at $300, which is $3,600 every year, forever.
 
-The build is included in every plan. There is no separate build or setup fee, and the price drops to the lower rate automatically after month 12.
+The build is included in every plan. There is no separate build or setup fee. After 12 monthly payments, HLPR manually switches your plan to the lower rate from month 13.
 
 ## What's worth paying for
 

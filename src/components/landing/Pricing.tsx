@@ -21,12 +21,12 @@ export const Pricing = ({ showComparisonLink = true }: { showComparisonLink?: bo
           </h2>
           <p className="mt-5 text-lg text-brand-navy-soft leading-relaxed">
             One monthly plan covers the build, design, hosting, updates, and
-            support. No separate build fee, and your price drops after month
-            12. No contracts — cancel anytime.
+            support. No separate build fee, and HLPR manually switches your
+            plan to the lower rate from month 13. No contracts — cancel anytime.
           </p>
         </div>
 
-        {/* Claim buttons across the site land here (see CHECKOUT_URL in content.ts). */}
+        {/* Keep this anchor for direct links to the on-site plan section. */}
         <div
           id="checkout"
           className="mt-14 scroll-mt-28 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch"
