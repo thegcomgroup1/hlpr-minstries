@@ -4,7 +4,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { StaticRouter } from "react-router-dom/server";
 import { describe, expect, it } from "vitest";
 import PricingPage from "@/pages/PricingPage";
-import { FAQS } from "@/lib/content";
+import { FAQS, GHL_CHECKOUT_FALLBACK_URL } from "@/lib/content";
 
 const renderPage = () =>
   renderToString(
@@ -52,20 +52,14 @@ describe("pricing page", () => {
     expect(markup).not.toContain("manually");
   });
 
-  it("sends every claim button to the on-site checkout with the right plan and marks Growth as recommended", () => {
+  it("sends every claim button to GoHighLevel and marks Growth as recommended", () => {
     const markup = renderPage();
     const claimLinks = [...markup.matchAll(/<a href="([^"]*)"[^>]*aria-label="Claim [^"]*"/g)];
     expect(claimLinks.length).toBeGreaterThanOrEqual(5);
-    for (const [link, href] of claimLinks) {
-      const plan = link.match(/aria-label="Claim (Foundation|Growth|Established) — /)?.[1];
-      // Plan-card buttons carry their plan; "Claim your plan" style buttons default to Growth.
-      const generic = !plan || link.includes(`aria-label="Claim Growth — $228/mo"`) && !href.includes("?");
-      expect(href).toBe(generic ? "/checkout" : `/checkout?plan=${plan!.toLowerCase()}`);
+    for (const [, href] of claimLinks) {
+      expect(href).toBe(GHL_CHECKOUT_FALLBACK_URL);
     }
-    expect(claimLinks.map(([, href]) => href)).toEqual(
-      expect.arrayContaining(["/checkout?plan=foundation", "/checkout?plan=growth", "/checkout?plan=established"])
-    );
-    expect(markup).not.toContain("links.hlpr.io");
+    expect(markup).not.toContain('href="/checkout');
     expect(markup).toContain('id="checkout"');
     expect(markup.match(/Recommended/g)).toHaveLength(1);
   });

@@ -14,4 +14,5 @@
 - [x] Move the whole site and checkout to the new prices (112/60, 228/153, 518/363) with no processing-fee line.
 - [x] Add the hidden legacy-pricing checkout link (?legacy=1) at the originally quoted prices.
 - [x] Open the on-site checkout for real payments in code (test in preview, real on the published site).
-- [ ] Publish (user does this), then confirm the real-mode payment form opens for every plan — the live account has no plans yet until publish copies them over.
+- [x] Return every public claim button to GoHighLevel and leave /checkout unlinked for the catalog-copying publish.
+- [ ] User publishes with GoHighLevel buttons; then verify all six live checkout variants before restoring /checkout for a second publish.
