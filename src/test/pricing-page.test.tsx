@@ -4,7 +4,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { StaticRouter } from "react-router-dom/server";
 import { describe, expect, it } from "vitest";
 import PricingPage from "@/pages/PricingPage";
-import { FAQS, GHL_CHECKOUT_FALLBACK_URL } from "@/lib/content";
+import { CHECKOUT_URL, FAQS, planCheckoutUrl } from "@/lib/content";
 
 const renderPage = () =>
   renderToString(
@@ -52,14 +52,18 @@ describe("pricing page", () => {
     expect(markup).not.toContain("manually");
   });
 
-  it("sends every claim button to GoHighLevel and marks Growth as recommended", () => {
+  it("sends every claim button to the internal checkout and marks Growth as recommended", () => {
     const markup = renderPage();
     const claimLinks = [...markup.matchAll(/<a href="([^"]*)"[^>]*aria-label="Claim [^"]*"/g)];
     expect(claimLinks.length).toBeGreaterThanOrEqual(5);
+    const planUrls = ["Foundation", "Growth", "Established"].map(planCheckoutUrl);
     for (const [, href] of claimLinks) {
-      expect(href).toBe(GHL_CHECKOUT_FALLBACK_URL);
+      expect(href === CHECKOUT_URL || planUrls.includes(href)).toBe(true);
     }
-    expect(markup).not.toContain('href="/checkout');
+    expect(markup).toContain('href="/checkout?plan=foundation"');
+    expect(markup).toContain('href="/checkout?plan=growth"');
+    expect(markup).toContain('href="/checkout?plan=established"');
+    expect(markup).not.toContain("links.hlpr.io");
     expect(markup).toContain('id="checkout"');
     expect(markup.match(/Recommended/g)).toHaveLength(1);
   });

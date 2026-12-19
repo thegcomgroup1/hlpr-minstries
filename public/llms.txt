@@ -22,7 +22,7 @@ HLPR for Ministries builds modern, mobile-first websites for ministries of all s
 
 ## Optional
 
-- [Claim a plan](https://links.hlpr.io/preview/tqkUghwJ2z6aVo48DmCL): Choose Foundation, Growth, or Established.
+- [Claim a plan](/checkout): Choose Foundation, Growth, or Established.
 
 ## Blog
 

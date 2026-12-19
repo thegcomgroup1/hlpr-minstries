@@ -15,4 +15,5 @@
 - [x] Add the hidden legacy-pricing checkout link (?legacy=1) at the originally quoted prices.
 - [x] Open the on-site checkout for real payments in code (test in preview, real on the published site).
 - [x] Return every public claim button to GoHighLevel and leave /checkout unlinked for the catalog-copying publish.
-- [ ] User publishes with GoHighLevel buttons; then verify all six live checkout variants before restoring /checkout for a second publish.
+- [x] Publish with GoHighLevel buttons and verify all six live checkout variants at the correct prices.
+- [x] Restore every public claim button to the internal /checkout for the second publish.

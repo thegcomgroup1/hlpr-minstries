@@ -1,13 +1,12 @@
 // HLPR for Ministries — single source of truth for all landing copy.
 // Edit copy here; components are presentational.
 
-// GoHighLevel checkout. Public claim buttons use it while the first publish
-// copies the payment catalog; it remains the documented fallback afterward.
+// GoHighLevel remains the documented fallback if the on-site checkout must be closed.
 export const GHL_CHECKOUT_FALLBACK_URL = "https://links.hlpr.io/preview/tqkUghwJ2z6aVo48DmCL";
 
-// Every claim/checkout button reads this constant. Set it to "/checkout" after
-// the live catalog is verified to restore the on-site, plan-specific checkout.
-export const CHECKOUT_URL: string = GHL_CHECKOUT_FALLBACK_URL;
+// Every claim/checkout button reads this constant. All six live plan variants
+// are verified, so public buttons use the on-site, plan-specific checkout.
+export const CHECKOUT_URL = "/checkout";
 
 /** Checkout link for one plan's button. On the on-site checkout it preselects that plan. */
 export const planCheckoutUrl = (planName: string) =>

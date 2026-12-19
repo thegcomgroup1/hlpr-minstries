@@ -95,14 +95,14 @@ describe("disclosures", () => {
 });
 
 describe("site claim buttons", () => {
-  it("use GoHighLevel while the first publish copies the live payment catalog", () => {
-    expect(CHECKOUT_URL).toBe(GHL_CHECKOUT_FALLBACK_URL);
-    expect(planCheckoutUrl("Foundation")).toBe(GHL_CHECKOUT_FALLBACK_URL);
-    expect(planCheckoutUrl("Growth")).toBe(GHL_CHECKOUT_FALLBACK_URL);
-    expect(planCheckoutUrl("Established")).toBe(GHL_CHECKOUT_FALLBACK_URL);
+  it("use the internal checkout and preselect the matching plan", () => {
+    expect(CHECKOUT_URL).toBe("/checkout");
+    expect(planCheckoutUrl("Foundation")).toBe("/checkout?plan=foundation");
+    expect(planCheckoutUrl("Growth")).toBe("/checkout?plan=growth");
+    expect(planCheckoutUrl("Established")).toBe("/checkout?plan=established");
   });
 
-  it("keeps the exact GoHighLevel checkout address", () => {
+  it("keeps the exact GoHighLevel checkout address as an unused fallback", () => {
     expect(GHL_CHECKOUT_FALLBACK_URL).toBe("https://links.hlpr.io/preview/tqkUghwJ2z6aVo48DmCL");
   });
 });
