@@ -1,5 +1,5 @@
 import { BUSINESS, FINAL_CTA } from "@/lib/content";
-import { CtaButton } from "./CtaButton";
+import { CtaButton, PreviewLink } from "./CtaButton";
 import { StainedGlassArch } from "./visuals";
 
 export const FinalCtaBand = () => {
@@ -30,6 +30,7 @@ export const FinalCtaBand = () => {
           <p className="text-xs text-brand-cream/90">
             {BUSINESS.riskReversalShort}
           </p>
+          <PreviewLink onDark />
         </div>
       </div>
     </section>

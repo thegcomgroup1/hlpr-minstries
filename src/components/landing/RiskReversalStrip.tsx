@@ -1,11 +1,11 @@
 import { Clock, CreditCard, ShieldCheck } from "lucide-react";
 import { BUSINESS } from "@/lib/content";
-import { CtaButton } from "./CtaButton";
+import { CtaButton, PreviewLink } from "./CtaButton";
 
 export const RiskReversalStrip = () => {
   const items = [
-    { icon: Clock, label: "Your homepage is built before you pay" },
-    { icon: CreditCard, label: "Live in 14 days from approval" },
+    { icon: Clock, label: "Build included — no separate build fee" },
+    { icon: CreditCard, label: "Live in 14 days, with a preview during the build" },
     { icon: ShieldCheck, label: "Month-to-month — cancel anytime" },
   ];
 
@@ -21,7 +21,7 @@ export const RiskReversalStrip = () => {
               Our promise to your ministry
             </p>
             <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-bold text-balance leading-tight">
-              We build first. You decide second.
+              Claim your plan. We build it. Live in 14 days.
             </h2>
             <ul className="mt-6 grid sm:grid-cols-3 gap-4">
               {items.map(({ icon: Icon, label }) => (
@@ -36,6 +36,9 @@ export const RiskReversalStrip = () => {
             <CtaButton href={BUSINESS.ctaUrl} label={BUSINESS.ctaLabel} size="lg" />
             <p className="mt-3 text-xs text-brand-cream/90">
               {BUSINESS.riskReversalShort}
+            </p>
+            <p className="mt-3">
+              <PreviewLink onDark />
             </p>
           </div>
         </div>

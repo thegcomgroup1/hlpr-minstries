@@ -14,7 +14,7 @@ import { FudStrip } from "@/components/landing/FudStrip";
 import { FinalCtaBand } from "@/components/landing/FinalCtaBand";
 import { FAQ } from "@/components/landing/FAQ";
 import { Footer } from "@/components/landing/Footer";
-import { FAQS, VIDEO } from "@/lib/content";
+import { FAQS, PRICING_TIERS, VIDEO } from "@/lib/content";
 
 const OG_IMAGE = "https://ministries.hlpr.io/og-home.jpg";
 
@@ -52,11 +52,13 @@ const serviceJsonLd = {
     "@type": "Audience",
     audienceType: "Pastors, ministry leaders, and creator-ministers",
   },
-  offers: [
-    { "@type": "Offer", name: "Foundation", price: "500", priceCurrency: "USD" },
-    { "@type": "Offer", name: "Growth", price: "750", priceCurrency: "USD" },
-    { "@type": "Offer", name: "Established", price: "1500", priceCurrency: "USD" },
-  ],
+  offers: PRICING_TIERS.map((tier) => ({
+    "@type": "Offer",
+    name: tier.name,
+    price: tier.price.replace("$", ""),
+    priceCurrency: "USD",
+    description: `${tier.price} ${tier.cadence}, ${tier.after}. Build included, no separate build fee.`,
+  })),
 };
 
 const videoJsonLd = {
@@ -80,13 +82,13 @@ const Index = () => {
         <title>HLPR Ministries — Custom Websites for Ministries</title>
         <meta
           name="description"
-          content="We build your church website's homepage before you pay anything. See it live on a 20-minute call, launch in 14 days, cancel anytime."
+          content="Custom church websites, built and managed for you. Plans from $107/mo with the build included — no separate build fee. Live in 14 days."
         />
         <link rel="canonical" href="https://ministries.hlpr.io/" />
         <meta property="og:title" content="HLPR Ministries — Custom Websites for Ministries" />
         <meta
           property="og:description"
-          content="We build your church website's homepage before you pay anything. See it live on a 20-minute call, launch in 14 days, cancel anytime."
+          content="Custom church websites, built and managed for you. Plans from $107/mo with the build included — no separate build fee. Live in 14 days."
         />
         <meta property="og:url" content="https://ministries.hlpr.io/" />
         <meta property="og:type" content="website" />
@@ -98,7 +100,7 @@ const Index = () => {
         <meta name="twitter:title" content="HLPR Ministries — Custom Websites for Ministries" />
         <meta
           name="twitter:description"
-          content="Your ministry's homepage, built before you pay. Live in 14 days. Cancel anytime."
+          content="Custom church websites, built and managed for you. Build included, live in 14 days."
         />
         <meta name="twitter:image" content={OG_IMAGE} />
         <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>

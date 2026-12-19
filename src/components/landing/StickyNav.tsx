@@ -53,7 +53,7 @@ export const StickyNav = () => {
           </nav>
 
           <div className="flex items-center gap-3">
-            <CtaButton href={BUSINESS.ctaUrl} label="Free Preview" size="md" className="hidden sm:inline-flex" />
+            <CtaButton href={BUSINESS.ctaUrl} label={BUSINESS.ctaLabelShort} size="md" className="hidden sm:inline-flex" />
             <button
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}

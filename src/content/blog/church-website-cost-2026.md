@@ -39,15 +39,15 @@ Ask one question before you hire anyone: what happens in six months when our ser
 
 ### 3. Done-for-you ministry service
 
-**Typically $200–$500/month with little or no setup fee.** Some providers, including us, charge a one-time build fee and a lower monthly instead.
+**Typically $200–$500/month with little or no setup fee.** Some providers, including us, include the build in the monthly price and lower it after the first year.
 
 Design, hosting, updates, and ongoing changes bundled together. You never touch a content editor.
 
 **Honest take:** This is the right answer for most churches between fifty and a thousand people. You get a site that stays current, and the volunteer who inherited the website gets their evenings back.
 
-The pricing inside this category varies more than the range suggests, because providers split the cost differently. A pure-monthly provider at $300/month costs you $3,600 in year one and $3,600 again every year after. A provider who charges for the build up front costs more on day one and materially less every year that follows. Neither structure is wrong. They suit different budgets.
+The pricing inside this category varies more than the range suggests, because providers handle the cost of the build differently. A flat-monthly provider at $300/month costs you $3,600 in year one and $3,600 again every year after. A provider who charges for the build up front costs more on day one and less every year that follows. A third approach, the one we use, includes the build in a higher monthly price for the first year and then drops it. None of these is wrong. They suit different budgets.
 
-If your church budgets annually and hates surprises, pure monthly is easier to approve. If you can cover a one-time build, the lower ongoing number compounds in your favor.
+If your church budgets annually and hates surprises, a monthly plan with no separate build fee is easier to approve. Just check what the price does after year one.
 
 ### 4. Agency build
 
@@ -63,15 +63,15 @@ We sit in category three. Here are our actual numbers so you can compare them ag
 
 [See the full plan breakdown and compare HLPR with DIY tools and agencies →](/pricing)
 
-**Foundation — $500 build, then $57/month.** We build the site and we run it. Updates, hosting, changes, all of it. You never log in unless you want to.
+**Foundation — $107/month for the first 12 months, then $57/month.** We build the site and we run it. Updates, hosting, changes, all of it. You never log in unless you want to.
 
-**Growth — $750 build, then $147/month.** Everything in Foundation, plus we run your social. Twelve branded graphics a month across Facebook and Instagram, batched for your approval.
+**Growth — $219/month for the first 12 months, then $147/month.** Everything in Foundation, plus we run your social. Twelve branded graphics a month across Facebook and Instagram, batched for your approval.
 
-**Established — $1,500 build, then $349/month.** Everything in Growth, plus video. Four sermon videos and thumbnails a month cut from footage you already record, and a chat widget on the site.
+**Established — $499/month for the first 12 months, then $349/month.** Everything in Growth, plus video. Four sermon videos and thumbnails a month cut from footage you already record, and a chat widget on the site.
 
-Year one on Growth comes to $2,514. Year two is $1,764. Compare that to a pure-monthly service at $300, which is $3,600 every year, forever.
+Year one on Growth comes to $2,628. Year two is $1,764. Compare that to a pure-monthly service at $300, which is $3,600 every year, forever.
 
-The build fee can be paid in full, in halves, in thirds, or folded into the monthly. We would rather work out a schedule than lower the number, because the work doesn't get smaller when the price does.
+The build is included in every plan. There is no separate build or setup fee, and the price drops to the lower rate automatically after month 12.
 
 ## What's worth paying for
 
@@ -96,6 +96,6 @@ For most ministries reading this, the middle option is the answer. The question 
 
 ## How we work
 
-You see your homepage before you pay anything. We build a free preview of your actual church, with your name and your photos, and walk you through it live. If it doesn't reflect your ministry, you don't move forward and you owe nothing.
+You claim a plan and we start building. During the build we show you a preview of your actual church's site, with your name and your photos, and you tell us what to change. If your board doesn't approve moving forward, we refund the payments you've made.
 
 Sites go live in fourteen days.

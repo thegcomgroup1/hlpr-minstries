@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { ExternalLink } from "lucide-react";
-import { BUSINESS, PREVIEW, VIDEO } from "@/lib/content";
+import { BUSINESS, HOW_IT_WORKS, PREVIEW, VIDEO } from "@/lib/content";
 import { CtaButton } from "@/components/landing/CtaButton";
 import { VideoPlayer } from "@/components/landing/VideoPlayer";
 import hlprLogo from "@/assets/hlpr-logo.png";
@@ -63,11 +63,9 @@ const Preview = () => {
           </a>
           <a
             href={BUSINESS.ctaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             className="text-sm font-semibold text-brand-navy underline-offset-4 hover:underline"
           >
-            Book a 20-min call
+            {BUSINESS.ctaLabelShort}
           </a>
         </div>
       </header>
@@ -118,7 +116,7 @@ const Preview = () => {
               What happens next
             </h2>
             <ol className="mt-8 grid gap-6 sm:grid-cols-3">
-              {PREVIEW.steps.map((step) => (
+              {HOW_IT_WORKS.map((step) => (
                 <li
                   key={step.n}
                   className="rounded-2xl border border-border bg-background p-6 shadow-soft"

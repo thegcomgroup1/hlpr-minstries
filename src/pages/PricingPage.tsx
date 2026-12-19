@@ -1,9 +1,10 @@
+import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Check } from "lucide-react";
 import { StickyNav } from "@/components/landing/StickyNav";
 import { Pricing } from "@/components/landing/Pricing";
 import { Footer } from "@/components/landing/Footer";
-import { CtaButton } from "@/components/landing/CtaButton";
+import { CtaButton, PreviewLink } from "@/components/landing/CtaButton";
 import {
   BUSINESS,
   PRICING_COMPARISON,
@@ -14,7 +15,7 @@ import { cn } from "@/lib/utils";
 const canonical = `https://${BUSINESS.domain}/pricing`;
 const title = "Church Website Pricing & Plans | HLPR for Ministries";
 const description =
-  "Compare HLPR's three church website plans, one-time build fees, and monthly pricing with DIY website builders and traditional agencies.";
+  "Compare HLPR's three church website plans — from $107/mo with the build included and no separate build fee — with DIY website builders and traditional agencies.";
 
 const pricingJsonLd = {
   "@context": "https://schema.org",
@@ -33,15 +34,22 @@ const pricingJsonLd = {
     offers: PRICING_TIERS.map((tier) => ({
       "@type": "Offer",
       name: tier.name,
-      url: `${canonical}#plans`,
+      url: `${canonical}#checkout`,
       price: tier.price.replace("$", ""),
       priceCurrency: "USD",
-      description: `${tier.target} ${tier.cadence}.`,
+      description: `${tier.target} ${tier.price} ${tier.cadence}, ${tier.after}. Build included, no separate build fee.`,
     })),
   },
 };
 
 const PricingPage = () => {
+  // Claim buttons link to /pricing#checkout; make sure arriving with that
+  // address lands on the plans even when the page renders after load.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
+
   return (
     <div id="top" className="min-h-screen bg-background">
       <Helmet prioritizeSeoTags>
@@ -71,9 +79,9 @@ const PricingPage = () => {
               A clear price for a website that stays current.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-brand-navy-soft">
-              Choose the level of help your ministry needs. Every plan starts
-              with a free homepage preview, so you can see the work before you
-              pay anything.
+              Choose the level of help your ministry needs. The build is
+              included in every plan — no separate build fee — and your price
+              drops to the lower rate after month 12.
             </p>
             <div className="mt-8 flex flex-col items-center gap-3">
               <CtaButton
@@ -84,6 +92,7 @@ const PricingPage = () => {
               <p className="text-sm text-brand-navy-soft">
                 {BUSINESS.riskReversalShort}
               </p>
+              <PreviewLink />
             </div>
           </div>
         </section>
@@ -216,7 +225,7 @@ const PricingPage = () => {
         <section className="bg-brand-navy py-16 text-brand-navy-foreground sm:py-20">
           <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
             <h2 className="font-serif text-3xl font-bold leading-tight text-balance sm:text-4xl">
-              See your homepage before you choose a plan.
+              Pick your plan. We start building.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-brand-cream/90 sm:text-lg">
               {BUSINESS.riskReversal}
@@ -230,6 +239,7 @@ const PricingPage = () => {
               <p className="text-sm text-brand-cream/90">
                 No contract · Month to month · Cancel anytime
               </p>
+              <PreviewLink onDark />
             </div>
           </div>
         </section>

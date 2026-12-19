@@ -1,11 +1,11 @@
 import { Check, Star } from "lucide-react";
 import {
-  BUSINESS,
+  CHECKOUT_URL,
   PRICING_TIERS,
   PRICING_TERMS,
   PRICING_CROSSSELL,
 } from "@/lib/content";
-import { CtaButton } from "./CtaButton";
+import { CtaButton, PreviewLink } from "./CtaButton";
 import { cn } from "@/lib/utils";
 
 export const Pricing = ({ showComparisonLink = true }: { showComparisonLink?: boolean }) => {
@@ -20,12 +20,17 @@ export const Pricing = ({ showComparisonLink = true }: { showComparisonLink?: bo
             Built for ministries ready to grow.
           </h2>
           <p className="mt-5 text-lg text-brand-navy-soft leading-relaxed">
-            One monthly plan covers design, hosting, updates, and support. A
-            one-time setup fee covers the build. No contracts — cancel anytime.
+            One monthly plan covers the build, design, hosting, updates, and
+            support. No separate build fee, and your price drops after month
+            12. No contracts — cancel anytime.
           </p>
         </div>
 
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+        {/* Claim buttons across the site land here (see CHECKOUT_URL in content.ts). */}
+        <div
+          id="checkout"
+          className="mt-14 scroll-mt-28 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch"
+        >
           {PRICING_TIERS.map((tier) => (
             <div
               key={tier.name}
@@ -65,7 +70,13 @@ export const Pricing = ({ showComparisonLink = true }: { showComparisonLink?: bo
                     {tier.price}
                   </span>
                 </div>
-                <p className="mt-1 text-sm text-brand-navy-soft">{tier.cadence}</p>
+                <p className="mt-1 text-sm text-brand-navy-soft">
+                  {tier.cadence},{" "}
+                  <span className="font-semibold text-brand-navy">{tier.after}</span>
+                </p>
+                <p className="mt-4 rounded-lg bg-brand-navy/5 px-3 py-2 text-sm font-medium text-brand-navy leading-snug">
+                  {tier.buildNote}
+                </p>
               </div>
 
               <ul className="mt-7 space-y-3 flex-1">
@@ -79,13 +90,13 @@ export const Pricing = ({ showComparisonLink = true }: { showComparisonLink?: bo
 
               <div className="mt-8">
                 <CtaButton
-                  href={BUSINESS.ctaUrl}
-                  label={BUSINESS.ctaLabel}
+                  href={CHECKOUT_URL}
+                  label={tier.cta}
                   size="md"
                   className="w-full"
                 />
                 <p className="mt-3 text-center text-xs text-brand-navy-soft">
-                  See your homepage first · Cancel anytime
+                  Build included · Cancel anytime
                 </p>
               </div>
             </div>
@@ -98,6 +109,10 @@ export const Pricing = ({ showComparisonLink = true }: { showComparisonLink?: bo
 
         <p className="mt-4 max-w-3xl mx-auto text-center text-sm text-brand-navy-soft leading-relaxed">
           {PRICING_CROSSSELL}
+        </p>
+
+        <p className="mt-6 text-center">
+          <PreviewLink />
         </p>
 
         {showComparisonLink && (

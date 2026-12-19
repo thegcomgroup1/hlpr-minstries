@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { PREVIEW_LINK } from "@/lib/content";
 
 interface CtaButtonProps {
   href: string;
@@ -40,11 +41,13 @@ export const CtaButton = ({
     // intentionally NOT calling preventDefault — let the <a> navigate
   };
 
+  // On-site links (like the checkout section) stay in the same tab.
+  const external = /^https?:\/\//.test(href);
+
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       onClick={handleClick}
       aria-label={ariaLabel ?? label}
       className={cn(
@@ -63,3 +66,25 @@ export const CtaButton = ({
     </a>
   );
 };
+
+/** The secondary preview hook shown beside claim buttons. Never a primary action. */
+export const PreviewLink = ({
+  onDark = false,
+  className,
+}: {
+  onDark?: boolean;
+  className?: string;
+}) => (
+  <a
+    href={PREVIEW_LINK.href}
+    className={cn(
+      "text-sm font-semibold underline underline-offset-4 transition-colors",
+      onDark
+        ? "text-brand-cream hover:text-white"
+        : "text-brand-navy hover:text-brand-blue",
+      className
+    )}
+  >
+    {PREVIEW_LINK.label}
+  </a>
+);

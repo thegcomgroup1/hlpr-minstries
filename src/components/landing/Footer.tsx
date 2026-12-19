@@ -1,5 +1,5 @@
 import { Linkedin } from "lucide-react";
-import { BUSINESS, NAV_LINKS } from "@/lib/content";
+import { BUSINESS, NAV_LINKS, PREVIEW_LINK } from "@/lib/content";
 import { resetConsent } from "@/lib/consent";
 import hlprLogo from "@/assets/hlpr-logo.png";
 
@@ -69,13 +69,13 @@ export const Footer = () => {
               </p>
               <ul className="mt-4 space-y-2.5">
                 <li>
-                  <a
-                    href={BUSINESS.ctaUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-brand-blue transition-colors"
-                  >
-                    Book a preview
+                  <a href={BUSINESS.ctaUrl} className="hover:text-brand-blue transition-colors">
+                    {BUSINESS.ctaLabelShort}
+                  </a>
+                </li>
+                <li>
+                  <a href={PREVIEW_LINK.href} className="hover:text-brand-blue transition-colors">
+                    {PREVIEW_LINK.label}
                   </a>
                 </li>
                 <li><a href="mailto:tim@hlpr.io" className="hover:text-brand-blue transition-colors">tim@hlpr.io</a></li>

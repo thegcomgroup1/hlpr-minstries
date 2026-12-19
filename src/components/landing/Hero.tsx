@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import { BUSINESS, HERO, VIDEO } from "@/lib/content";
-import { CtaButton } from "./CtaButton";
+import { CtaButton, PreviewLink } from "./CtaButton";
 import { VideoPlayer } from "./VideoPlayer";
 
 export const Hero = () => {
@@ -26,8 +26,9 @@ export const Hero = () => {
               <VideoPlayer id={VIDEO.id} title={VIDEO.title} className="rounded-lg" />
             </div>
 
-            <div className="mt-4">
+            <div className="mt-4 flex flex-col items-center gap-2 sm:flex-row sm:gap-5">
               <CtaButton href={BUSINESS.ctaUrl} label={BUSINESS.ctaLabel} size="lg" />
+              <PreviewLink />
             </div>
 
             <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-brand-navy-soft sm:text-sm">

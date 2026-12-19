@@ -1,8 +1,8 @@
-import { CalendarCheck, MailOpen, Rocket } from "lucide-react";
+import { CreditCard, Hammer, Rocket } from "lucide-react";
 import { HOW_IT_WORKS, BUSINESS } from "@/lib/content";
 import { CtaButton } from "./CtaButton";
 
-const ICONS = [CalendarCheck, MailOpen, Rocket];
+const ICONS = [CreditCard, Hammer, Rocket];
 
 export const HowItWorks = () => {
   return (
@@ -13,7 +13,7 @@ export const HowItWorks = () => {
             Your path to launch
           </p>
           <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy text-balance leading-tight">
-            From booked to live in 3 simple steps.
+            From claimed to live in 3 simple steps.
           </h2>
         </div>
 

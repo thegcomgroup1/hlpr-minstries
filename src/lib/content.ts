@@ -1,18 +1,29 @@
 // HLPR for Ministries — single source of truth for all landing copy.
 // Edit copy here; components are presentational.
 
+// ---------------------------------------------------------------------------
+// CHECKOUT_URL — PLACEHOLDER. Every claim/checkout button on the site reads
+// this one constant. There is no live GoHighLevel checkout yet, so it points
+// at the on-site checkout section. When the GHL checkout URL is live, replace
+// "/pricing#checkout" below with it — nothing else needs to change.
+// ---------------------------------------------------------------------------
+export const CHECKOUT_URL = "/pricing#checkout";
+
+// Secondary "preview hook" — the video page. Never the primary action.
+export const PREVIEW_LINK = { href: "/preview", label: "See a preview first" };
+
 export const BUSINESS = {
   name: "HLPR for Ministries",
   shortName: "HLPR",
   tagline: "Church websites that breathe.",
   domain: "ministries.hlpr.io",
-  ctaUrl:
-    "https://links.hlpr.io/widget/booking/gPnL2RU578xVCKw8faDS?utm_source=ministries-lp&utm_medium=cta&utm_campaign=organic",
-  ctaLabel: "Get my free preview",
+  ctaUrl: CHECKOUT_URL,
+  ctaLabel: "Claim Growth — $219/mo",
+  ctaLabelShort: "Claim your plan",
   riskReversal:
-    "We build your homepage first. You only pay if you want us to finish it.",
+    "Claim your plan and we start building. Your custom site is live in 14 days, then we manage it for you.",
   riskReversalShort:
-    "Built before you pay · Live in 14 days · Cancel anytime",
+    "Build included · Live in 14 days · Cancel anytime",
 };
 
 export const NAV_LINKS = [
@@ -26,9 +37,9 @@ export const NAV_LINKS = [
 
 // Shared CTA for every blog post. Edit this once to update all posts.
 export const BLOG_CTA = {
-  heading: "Ready to see what your ministry's site could look like?",
-  body: "We'll build a free homepage preview in 72 hours. No payment until you approve.",
-  buttonLabel: "Get my free preview",
+  heading: "Ready for a website your ministry is proud of?",
+  body: "Claim your plan and we build your custom site, live in 14 days. Build included — no separate build fee.",
+  buttonLabel: "Claim Growth — $219/mo",
 };
 
 export const MINISTRY_PORTFOLIO = [
@@ -70,11 +81,11 @@ export const HERO = {
   eyebrow: "For pastors, ministry leaders & creator-ministers",
   headline: {
     descriptor: "Custom Church Website Design & Management",
-    pre: "Your church's website is already built.",
-    bold: "Come see it.",
+    pre: "A custom website for your church,",
+    bold: "live in 14 days.",
   },
-  sub: "A real, custom homepage for your ministry, built before you pay. See it live on a 20-minute call — no templates, no obligation.",
-  trust: ["Built before you commit", "Live in 14 days", "Cancel anytime"],
+  sub: "Custom-designed, built, and managed for your ministry in one monthly plan. Build included — no templates, no separate build fee.",
+  trust: ["Build included", "Live in 14 days", "Cancel anytime"],
 };
 
 export const VENDOR_PARTNERS = [
@@ -122,7 +133,7 @@ export const VALUE_PROPS = [
     title: "Ship in 14 days, not 4 months",
     body: "Most agencies quote 8-16 weeks for a proper ministry website. We deliver in 14 days from kickoff to live, without cutting corners on design, copy, or technical foundation. Fast enough to capture momentum while it's fresh, slow enough to do it right.",
     bullets: [
-      "A real homepage built before your first call",
+      "A preview during the build, so you can tell us what to change",
       "14-day average launch, end to end",
       "No 6-figure quote, no 4-month wait",
     ],
@@ -194,7 +205,7 @@ export const DIFFERENTIATOR = {
       title: "The HLPR for Ministries way",
       tone: "positive",
       points: [
-        "Your homepage is built before you pay anything",
+        "Build included in one monthly plan — no separate build fee",
         "Live in 14 days, fully managed after that",
         "Built specifically for ministry workflows",
         "Month-to-month — cancel anytime",
@@ -206,28 +217,28 @@ export const DIFFERENTIATOR = {
 export const HOW_IT_WORKS = [
   {
     n: "01",
-    title: "Book a 20-minute walkthrough",
-    body: "Pick a slot this week. Before the call, we research your ministry and design a real homepage for you. No forms, no questionnaires, no obligation.",
+    title: "Claim your plan",
+    body: "Pick the plan that fits your ministry and check out. The build is included — no separate build fee. We kick off as soon as your first payment clears.",
     timeframe: "Day 1",
   },
   {
     n: "02",
-    title: "See your homepage, live on the call",
-    body: "We share our screen and walk you through the homepage we built for your ministry. You tell us what to change. If it's not right, you walk away and owe nothing.",
-    timeframe: "Day 1",
+    title: "We build your custom site",
+    body: "We design and build around your ministry's voice, visuals, & audience. You see a preview during the build and tell us what to change.",
+    timeframe: "Days 2–13",
   },
   {
     n: "03",
-    title: "Approve & launch in 14 days",
-    body: "Sermon library, plan-a-visit, giving, & all core pages live within 14 days of approval. We handle hosting, updates, & ongoing management — month-to-month, cancel anytime.",
+    title: "Live in 14 days",
+    body: "Sermon library, plan-a-visit, giving, & all core pages go live within 14 days. Then we handle hosting, updates, & ongoing management — month-to-month, cancel anytime.",
     timeframe: "Day 14",
   },
 ];
 
 export const FOUNDING_PARTNER = {
   badge: "How we work",
-  headline: "We build first, then we talk.",
-  body: "Every ministry that books a call gets a real, custom homepage designed before we ever meet — and direct text access to me throughout the build.",
+  headline: "You work directly with the founder.",
+  body: "Every ministry that claims a plan gets a custom site designed around its voice — with a preview during the build for your feedback and direct text access to me throughout.",
   spots: "",
 };
 
@@ -256,14 +267,14 @@ export const FOUNDER_TRACK_RECORD = {
     {
       icon: "calendar-check",
       stat: "14 days",
-      context: "From kickoff call to public launch — average ministry site go-live time, end to end",
+      context: "From kickoff to public launch — average ministry site go-live time, end to end",
       tag: "Speed",
     },
     {
       icon: "users",
       stat: "$0",
-      context: "What you spend to see your ministry's homepage designed, built, and walked through live",
-      tag: "Upfront Risk",
+      context: "Separate build or setup fees — the build is included in every plan",
+      tag: "Build Fees",
     },
     {
       icon: "shield-check",
@@ -293,8 +304,11 @@ export const PRICING_TIERS = [
     name: "Foundation",
     target: "We run your website.",
     anchorPrice: "",
-    price: "$57",
-    cadence: "per month + $500 one-time build",
+    price: "$107",
+    cadence: "per month for the first 12 months",
+    after: "then $57/mo",
+    buildNote: "Build included — no separate build fee. Your price drops to $57/mo after month 12.",
+    cta: "Claim Foundation — $107/mo",
     savings: "",
     mostPopular: false,
     features: [
@@ -311,8 +325,11 @@ export const PRICING_TIERS = [
     name: "Growth",
     target: "We run your website and your social.",
     anchorPrice: "",
-    price: "$147",
-    cadence: "per month + $750 one-time build",
+    price: "$219",
+    cadence: "per month for the first 12 months",
+    after: "then $147/mo",
+    buildNote: "Build included — no separate build fee. Your price drops to $147/mo after month 12.",
+    cta: "Claim Growth — $219/mo",
     savings: "",
     mostPopular: true,
     features: [
@@ -329,8 +346,11 @@ export const PRICING_TIERS = [
     name: "Established",
     target: "We run your website, your social, and your video.",
     anchorPrice: "",
-    price: "$349",
-    cadence: "per month + $1,500 one-time build",
+    price: "$499",
+    cadence: "per month for the first 12 months",
+    after: "then $349/mo",
+    buildNote: "Build included — no separate build fee. Your price drops to $349/mo after month 12.",
+    cta: "Claim Established — $499/mo",
     savings: "",
     mostPopular: false,
     features: [
@@ -347,10 +367,10 @@ export const PRICING_TIERS = [
 ];
 
 export const PRICING_TERMS =
-  "The one-time build can be paid in full, split in half, or split in thirds — or rolled into your monthly so you start with nothing up front. Nothing begins until a first payment clears.";
+  "The build is included in every plan — there is no separate build or setup fee. Your price drops automatically to the lower rate after month 12. Work begins once your first payment clears.";
 
 export const PRICING_CROSSSELL =
-  "After your site is live, we also offer email marketing retainers for ministries ready to grow their audience digitally. Ask about it on your walkthrough call.";
+  "After your site is live, we also offer email marketing retainers for ministries ready to grow their audience digitally. Ask us about it any time.";
 
 export const PRICING_COMPARISON = [
   {
@@ -369,12 +389,12 @@ export const PRICING_COMPARISON = [
   {
     name: "HLPR for Ministries",
     eyebrow: "Done for you",
-    price: "$57–$349/month",
-    priceNote: "Plus a $500–$1,500 one-time build, with payment splits available.",
+    price: "$107–$499/month",
+    priceNote: "For the first 12 months, then $57–$349/month. Build included — no separate build fee.",
     featured: true,
     details: [
-      { label: "Your time", value: "About 2–3 hours total, starting with a free homepage preview." },
-      { label: "Design", value: "Custom for your ministry, launched within 14 days of approval." },
+      { label: "Your time", value: "About 2–3 hours total, including feedback on a preview during the build." },
+      { label: "Design", value: "Custom for your ministry, live within 14 days of claiming your plan." },
       { label: "After launch", value: "Hosting, security, backups, and content updates are included." },
     ],
     bestFor: "Churches and ministries that want a custom site without adding website work to a staff member or volunteer.",
@@ -395,14 +415,14 @@ export const PRICING_COMPARISON = [
 ];
 
 export const FUD_ITEMS = [
-  { icon: "gift", label: "Homepage built before you pay" },
+  { icon: "gift", label: "Build included, no build fee" },
   { icon: "message-circle", label: "Direct founder access" },
   { icon: "sparkles", label: "Custom to your ministry" },
   { icon: "unlock", label: "Month-to-month, cancel anytime" },
 ];
 
 export const FINAL_CTA = {
-  headline: "Your homepage is already built. Come see it.",
+  headline: "Your ministry's new website, live in 14 days.",
   sub: BUSINESS.riskReversal,
 };
 
@@ -413,7 +433,7 @@ export const FAQS = [
   },
   {
     q: "Will my site reflect our doctrine and aesthetic, or will it look like every other ministry site?",
-    a: "Your site reflects your ministry — period. Doctrine matters whether you have a building or a podcast feed, and we treat it that way. We start every build by listening: your statement of faith, your traditions, your visual language, the way your community actually talks. A Reformed Baptist site looks Reformed Baptist. A Pentecostal site looks Pentecostal. An Anglican site looks Anglican. A creator-pastor's brand looks like their brand. We never push templates. We never paint your ministry into a generic 'evangelical brand.' If our first homepage preview misses your doctrine or aesthetic, we rebuild it until it doesn't — at no cost to you.",
+    a: "Your site reflects your ministry — period. Doctrine matters whether you have a building or a podcast feed, and we treat it that way. We start every build by listening: your statement of faith, your traditions, your visual language, the way your community actually talks. A Reformed Baptist site looks Reformed Baptist. A Pentecostal site looks Pentecostal. An Anglican site looks Anglican. A creator-pastor's brand looks like their brand. We never push templates. We never paint your ministry into a generic 'evangelical brand.' If the preview we show you during the build misses your doctrine or aesthetic, we revise it until it doesn't — at no extra cost.",
   },
   {
     q: "Do you build for digital-only ministries — podcasts, online communities, creator-pastors?",
@@ -425,15 +445,15 @@ export const FAQS = [
   },
   {
     q: "I have a strong social following but no website yet. Where do we start?",
-    a: "Start exactly where you are. A growing audience without a real website is leaving impact on the table — every casual listener you can't convert into a follower, supporter, or member is a soul whose engagement plateaus. Book the call and we'll have a custom homepage built for your ministry waiting on the screen. Approve it and your full site is live within 14 days. From Linktree to legitimate, faster than you'd expect.",
+    a: "Start exactly where you are. A growing audience without a real website is leaving impact on the table — every casual listener you can't convert into a follower, supporter, or member is a soul whose engagement plateaus. Claim your plan and we start building a custom site for your ministry right away. You'll see a preview during the build, and your full site is live within 14 days. From Linktree to legitimate, faster than you'd expect.",
   },
   {
     q: "How is this different from a DIY website builder or hiring a freelancer?",
-    a: "Website builders hand you a template and a to-do list — you're still the one designing, fixing, and maintaining it. Freelancers disappear after launch. We design custom, build for ministry-specific needs (sermons, episodes, giving, plan-a-visit, member portals), launch in 14 days, & manage everything ongoing for a flat monthly rate. And you see the work before you commit to any of it.",
+    a: "Website builders hand you a template and a to-do list — you're still the one designing, fixing, and maintaining it. Freelancers disappear after launch. We design custom, build for ministry-specific needs (sermons, episodes, giving, plan-a-visit, member portals), launch in 14 days, & manage everything ongoing for one monthly rate. The build is included — no separate build fee.",
   },
   {
     q: "Can you really launch a full ministry website in 14 days?",
-    a: "Yes. Your homepage is already built when you show up to the call. Once you approve, your full site is live within 14 days — every page, your sermon library, giving, and plan-a-visit, all hosted and managed. We've built the entire production process around this timeline.",
+    a: "Yes. Once you claim your plan we kick off right away, show you a preview during the build for your feedback, and have your full site live within 14 days — every page, your sermon library, giving, and plan-a-visit, all hosted and managed. We've built the entire production process around this timeline.",
   },
   {
     q: "How much work is required from our team?",
@@ -441,19 +461,27 @@ export const FAQS = [
   },
   {
     q: "What if we don't like the design? What if we want to leave later?",
-    a: "You see the homepage before you pay anything, so you're never buying blind. After launch you're month-to-month — no contract, cancel anytime. If you ever want to leave, we hand off your code, content, & domain, & walk your next team through everything. Clean exit, no hostage situations.",
+    a: "You see a preview during the build and tell us what to change, so the finished site reflects your feedback. After launch you're month-to-month — no contract, cancel anytime. If you ever want to leave, we hand off your code, content, & domain, & walk your next team through everything. Clean exit, no hostage situations.",
   },
   {
     q: "Who runs HLPR? We've never heard of you.",
-    a: "HLPR is led by Tim Godson, who's managed over $1.2M in paid traffic across Google & Meta and generated $170K+ in direct client revenue across the last 5 years. The same systems that grew those businesses now power our ministry sites. You'll work directly with Tim throughout the build — and you'll see the work before you spend a dollar, which is the only introduction that really matters.",
+    a: "HLPR is led by Tim Godson, who's managed over $1.2M in paid traffic across Google & Meta and generated $170K+ in direct client revenue across the last 5 years. The same systems that grew those businesses now power our ministry sites. You'll work directly with Tim throughout the build — and the ministry sites in our portfolio are the introduction that really matters.",
   },
   {
     q: "How does onboarding work? Who hosts the site? What happens to our existing content?",
     a: "We host everything (hosting included in your monthly fee). After your kickoff call, we migrate any existing sermons, episodes, photos, & content you want to keep, set up your domain (we'll handle the DNS), connect your giving & CRM tools, & launch. Your old site stays live until your new one is approved & ready to go.",
   },
   {
-    q: "What happens after I book my free homepage preview?",
-    a: "You'll get a calendar link to pick a 20-minute slot this week. On that call we walk you through the homepage we've already built for your ministry, live on screen, and you tell us what to change. If you want us to finish it, we launch within 14 days. If not, you walk away and owe nothing.",
+    q: "What does it cost, and is there a build fee?",
+    a: "There is no separate build or setup fee — the build is included in your plan. Foundation is $107/mo for the first 12 months, then $57/mo. Growth is $219/mo for the first 12 months, then $147/mo. Established is $499/mo for the first 12 months, then $349/mo. Your price drops to the lower rate automatically after month 12.",
+  },
+  {
+    q: "What happens after I claim my plan?",
+    a: "We kick off as soon as your first payment clears. We design and build your custom site, show you a preview during the build so you can tell us what to change, and launch within 14 days. After that we handle hosting, updates, and ongoing management for you.",
+  },
+  {
+    q: "What if our board doesn't approve?",
+    a: "If your church or ministry board does not approve moving forward, we refund the payments you've made. Many ministries need board sign-off, so you can claim your plan now without that decision putting your budget at risk.",
   },
 ];
 
@@ -470,27 +498,10 @@ export const VIDEO = {
 };
 
 // The page behind ministries.hlpr.io/preview — where the VSL link sends people.
+// Its steps reuse HOW_IT_WORKS (claim → build → live in 14 days).
 export const PREVIEW = {
-  eyebrow: "Your free homepage preview",
+  eyebrow: "Watch the preview",
   headline: "Watch this before you decide on your church's website.",
-  sub: "Two minutes on what a first-time visitor actually sees when they search for your ministry — then a 20-minute call where you see the homepage we've already built for you.",
-  steps: [
-    {
-      n: "01",
-      title: "Watch the two minutes",
-      body: "The three things that decide whether a first-time visitor stays or keeps scrolling.",
-    },
-    {
-      n: "02",
-      title: "Pick a 20-minute slot",
-      body: "We put the homepage we've already built for your ministry on the screen and you tell us what to change.",
-    },
-    {
-      n: "03",
-      title: "You decide",
-      body: "Say yes and your full site is live within 14 days. Say no and you walk away owing nothing.",
-    },
-  ],
-  closingHeadline: "Your homepage is already built. Come see it.",
+  sub: "Two minutes on what a first-time visitor actually sees when they search for your ministry — and how a custom site, built and managed for you, fixes it in 14 days.",
+  closingHeadline: "Claim your plan and we start building.",
 };
-
