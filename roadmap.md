@@ -8,4 +8,6 @@
 - [x] Link pricing from the homepage and church website cost article.
 - [x] Add pricing to pre-rendering and the sitemap.
 - [x] Test pricing details and verify desktop and mobile layouts.- [x] Switch the whole site to the pay-first offer with first-year and later prices, build included.
-- [ ] Replace the placeholder checkout address with the live GoHighLevel checkout (waiting on the URL).
+- [x] Replace the placeholder checkout address with the live GoHighLevel checkout.
+- [x] Build the on-site test checkout at /checkout with a confirmation page.
+- [ ] Switch site buttons to the on-site checkout and take live payments (waiting on TJ's approval and the account claim in the Payments tab).

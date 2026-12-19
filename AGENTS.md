@@ -2,4 +2,7 @@
 
 - Bundle `react-helmet-async` through Vite's `ssr.noExternal` for prerendering; its ESM export uses a `.js` extension without declaring module type, which breaks native Node named imports.
 - Use the shared click-to-play `VideoPlayer` in the homepage opening section and preview page; keeping one player implementation preserves consistent playback behavior.
-- Every claim/checkout button links to `CHECKOUT_URL` in `src/lib/content.ts`, and plan prices come from `PRICING_TIERS` there; the checkout address is a placeholder that must be swappable in one place.
+- Every claim/checkout button on the public pages links to `CHECKOUT_URL` in `src/lib/content.ts`, and plan prices come from `PRICING_TIERS` there; one constant decides where buyers are sent, so switching checkouts is a one-line change.
+- The on-site checkout (`/checkout`, `/checkout/success`) derives its plans from `PRICING_TIERS` via `src/lib/checkout.ts`, and takes payment only through Stripe Embedded Checkout created in the `create-checkout` function; card fields are never built by hand.
+- On-site checkout is test-only until go-live is approved: `isTestCheckoutAvailable()` gates the page and `LIVE_CHECKOUT_ENABLED` in `supabase/functions/_shared/plans.ts` gates the server; both must change together at go-live.
+- The month-13 price change is manual: never add a subscription schedule or phase that changes the price automatically.
