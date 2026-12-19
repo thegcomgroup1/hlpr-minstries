@@ -18,6 +18,7 @@ import {
   BOARD_REFUND_TERMS,
   LEGACY_LABEL,
   EMPTY_FIELDS,
+  SMS_CONSENT_TEXT,
   consentText,
   getPlan,
   parsePlan,
@@ -39,13 +40,15 @@ export const CHECKOUT_STORAGE_KEY = "hlpr_checkout_form";
 const loadFields = (): CheckoutFields => {
   try {
     const saved = JSON.parse(window.sessionStorage.getItem(CHECKOUT_STORAGE_KEY) ?? "null");
-    return saved && typeof saved === "object" ? { ...EMPTY_FIELDS, ...saved } : EMPTY_FIELDS;
+    // Text-message consent is never restored: it must be given fresh each time.
+    return saved && typeof saved === "object" ? { ...EMPTY_FIELDS, ...saved, smsConsent: false } : EMPTY_FIELDS;
   } catch {
     return EMPTY_FIELDS;
   }
 };
 
 const FIELD_LABELS: Record<FieldName, string> = {
+  name: "Your name",
   ministryName: "Ministry name",
   email: "Email",
   phone: "Phone",
@@ -210,6 +213,8 @@ const Checkout = () => {
           environment: getStripeEnvironment(),
           plan: planId,
           legacy,
+          name: fields.name,
+          smsConsent: fields.smsConsent,
           ministryName: fields.ministryName,
           email: fields.email,
           phone: fields.phone,
@@ -440,6 +445,7 @@ const Checkout = () => {
 
             <Section title="2. Contact" id="contact-heading">
               <div className="space-y-4">
+                {textField("name", { type: "text", autoComplete: "name", maxLength: 120 })}
                 {textField("ministryName", { type: "text", autoComplete: "organization", maxLength: 120 })}
                 <div className="grid gap-4 sm:grid-cols-2">
                   {textField(
@@ -448,6 +454,18 @@ const Checkout = () => {
                     "Your receipt and build updates go here."
                   )}
                   {textField("phone", { type: "tel", inputMode: "tel", autoComplete: "tel", maxLength: 25 })}
+                </div>
+                <div className="flex items-start gap-3">
+                  <Checkbox
+                    id="sms-consent"
+                    checked={fields.smsConsent}
+                    onCheckedChange={(v) => setField("smsConsent", v === true)}
+                    disabled={locked}
+                    className="mt-0.5 h-5 w-5"
+                  />
+                  <Label htmlFor="sms-consent" className="cursor-pointer text-sm font-normal leading-relaxed text-brand-navy-soft">
+                    <span className="font-semibold text-brand-navy">Optional.</span> {SMS_CONSENT_TEXT}
+                  </Label>
                 </div>
               </div>
             </Section>

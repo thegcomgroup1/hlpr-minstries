@@ -1,6 +1,36 @@
 import { type StripeEnv, createStripeClient, verifyWebhook } from "../_shared/stripe.ts";
 import { ensurePriceDropSchedule } from "../_shared/schedule.ts";
 import { PLANS, type PlanId } from "../_shared/plans.ts";
+import { checkoutCompletedPayload, postToGhl } from "../_shared/ghl.ts";
+
+// Tells GoHighLevel a checkout was paid so its rescue messages stop. Sent once
+// per checkout: the session is marked after a successful send, so a repeated
+// delivery of the same event is skipped. Any failure here is logged only.
+async function notifyCheckoutCompleted(env: StripeEnv, sessionId: string, eventMetadata: Record<string, string>) {
+  try {
+    const stripe = createStripeClient(env);
+    let metadata = eventMetadata;
+    try {
+      metadata = (await stripe.checkout.sessions.retrieve(sessionId)).metadata ?? eventMetadata;
+    } catch (err) {
+      console.error("GoHighLevel checkout_completed: could not re-read session", err instanceof Error ? err.name : err);
+    }
+    if (metadata.ghl_completed_at) {
+      console.log("GoHighLevel checkout_completed already sent:", sessionId);
+      return;
+    }
+    const completedAt = new Date().toISOString();
+    const sent = await postToGhl(
+      "GHL_CHECKOUT_COMPLETED_WEBHOOK_URL",
+      checkoutCompletedPayload(metadata, sessionId, completedAt),
+      5000,
+    );
+    if (sent) await stripe.checkout.sessions.update(sessionId, { metadata: { ghl_completed_at: completedAt } });
+    console.log("GoHighLevel checkout_completed:", sessionId, sent ? "sent" : "not sent");
+  } catch (err) {
+    console.error("GoHighLevel checkout_completed failed:", err instanceof Error ? err.message : err);
+  }
+}
 
 // Receives payment events. The checkout stores everything HLPR needs
 // (ministry, plan, board terms, consent time) on the subscription itself,
@@ -23,6 +53,10 @@ Deno.serve(async (req) => {
     const event = await verifyWebhook(req, env);
     const object = event.data.object ?? {};
     console.log("Payment event:", event.type, env, object.id ?? "", object.metadata?.plan ?? "");
+
+    if (event.type === "checkout.session.completed" && object.id) {
+      await notifyCheckoutCompleted(env, object.id, object.metadata ?? {});
+    }
 
     const paidCheckout =
       (event.type === "checkout.session.completed" && object.payment_status !== "unpaid") ||

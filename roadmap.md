@@ -17,3 +17,5 @@
 - [x] Return every public claim button to GoHighLevel and leave /checkout unlinked for the catalog-copying publish.
 - [x] Publish with GoHighLevel buttons and verify all six live checkout variants at the correct prices.
 - [x] Restore every public claim button to the internal /checkout for the second publish.
+- [x] Add "Your name" and the optional text-message consent to the checkout, and send checkout started / completed to GoHighLevel from the backend.
+- [ ] Waiting on TJ: enter the two GoHighLevel webhook addresses in the secure form, then run a test lead in the preview checkout (started, then completed with the test card).

@@ -2,6 +2,7 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3.25.76";
 import { createStripeClient } from "../_shared/stripe.ts";
 import { LIVE_CHECKOUT_ENABLED, planFor } from "../_shared/plans.ts";
+import { checkoutStartedPayload, postToGhl } from "../_shared/ghl.ts";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const dayNumber = (iso: string) => Math.round(Date.parse(`${iso}T00:00:00Z`) / 86_400_000);
@@ -11,6 +12,10 @@ const bodySchema = z
     environment: z.enum(["sandbox", "live"]),
     plan: z.enum(["foundation", "growth", "established"]),
     legacy: z.boolean().optional(),
+    // Required by the checkout form; optional here so an older copy of the
+    // page still open in a browser keeps working.
+    name: z.string().trim().max(120).optional(),
+    smsConsent: z.boolean().optional(),
     ministryName: z.string().trim().min(2).max(120),
     email: z.string().trim().toLowerCase().email().max(255),
     phone: z
@@ -81,10 +86,45 @@ Deno.serve(async (req) => {
     return json({ error: "Live payments are not turned on for this checkout yet." }, 403);
   }
 
+  const legacy = input.legacy === true;
+  const plan = planFor(input.plan, legacy);
+
+  // Everything HLPR needs to honor the board refund travels with the
+  // subscription. The month-13 price drop is scheduled once payment succeeds.
+  const metadata: Record<string, string> = {
+    contact_name: input.name ?? "",
+    ministry_name: input.ministryName,
+    email: input.email,
+    phone: input.phone,
+    sms_consent: input.smsConsent === true ? "yes" : "no",
+    plan: input.plan,
+    plan_label: plan.name,
+    pricing: legacy ? "legacy_quoted" : "standard",
+    monthly_price_usd: String(plan.firstYear),
+    month13_price_usd: String(plan.later),
+    price_id: plan.priceId,
+    month13_price_id: plan.laterPriceId,
+    month13_switch: "scheduled",
+    board_pending: String(input.boardPending),
+    checkout_date: input.checkoutDate,
+    consent_at: new Date().toISOString(),
+  };
+  if (input.boardPending) {
+    metadata.board_vote_date = input.boardVoteDate!;
+    metadata.board_contact_name = input.boardContactName!;
+    metadata.board_contact_email = input.boardContactEmail!;
+  }
+
+  // Tell GoHighLevel the checkout started, before the payment form opens.
+  // It runs alongside the payment setup, is cut off after 3 seconds and
+  // never throws, so it cannot block, fail or repeat a payment.
+  const leadSent = postToGhl(
+    "GHL_CHECKOUT_STARTED_WEBHOOK_URL",
+    checkoutStartedPayload(metadata, new Date().toISOString()),
+  );
+
   try {
     const stripe = createStripeClient(input.environment);
-    const legacy = input.legacy === true;
-    const plan = planFor(input.plan, legacy);
 
     const prices = await stripe.prices.list({ lookup_keys: [plan.priceId] });
     if (!prices.data.length) throw new Error(`Price not found: ${plan.priceId}`);
@@ -97,29 +137,6 @@ Deno.serve(async (req) => {
     const later = await stripe.prices.list({ lookup_keys: [plan.laterPriceId] });
     if (later.data[0]?.unit_amount !== plan.later * 100) {
       throw new Error(`Price ${plan.laterPriceId} is ${later.data[0]?.unit_amount ?? "missing"}, expected ${plan.later * 100}`);
-    }
-
-    // Everything HLPR needs to honor the board refund travels with the
-    // subscription. The month-13 price drop is scheduled once payment succeeds.
-    const metadata: Record<string, string> = {
-      ministry_name: input.ministryName,
-      email: input.email,
-      phone: input.phone,
-      plan: input.plan,
-      pricing: legacy ? "legacy_quoted" : "standard",
-      monthly_price_usd: String(plan.firstYear),
-      month13_price_usd: String(plan.later),
-      price_id: plan.priceId,
-      month13_price_id: plan.laterPriceId,
-      month13_switch: "scheduled",
-      board_pending: String(input.boardPending),
-      checkout_date: input.checkoutDate,
-      consent_at: new Date().toISOString(),
-    };
-    if (input.boardPending) {
-      metadata.board_vote_date = input.boardVoteDate!;
-      metadata.board_contact_name = input.boardContactName!;
-      metadata.board_contact_email = input.boardContactEmail!;
     }
 
     // Reuse the customer for this email so retries do not create duplicates.
@@ -167,8 +184,10 @@ Deno.serve(async (req) => {
       payment_method_types: ["card"],
     });
 
+    await leadSent;
     return json({ clientSecret: session.client_secret });
   } catch (err) {
+    await leadSent;
     console.error("create-checkout failed:", err instanceof Error ? err.message : err);
     return json({ error: "We couldn't open the secure payment form. Please try again." }, 500);
   }

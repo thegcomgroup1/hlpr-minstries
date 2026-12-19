@@ -4,6 +4,7 @@ import {
   BOARD_REFUND_TERMS,
   CHECKOUT_PLANS,
   EMPTY_FIELDS,
+  SMS_CONSENT_TEXT,
   boardVoteDateError,
   consentText,
   getPlan,
@@ -13,7 +14,7 @@ import {
 } from "@/lib/checkout";
 
 const TODAY = "2026-12-19";
-const valid = { ...EMPTY_FIELDS, ministryName: "Grace Chapel", email: "pastor@grace.org", phone: "302-550-8521" };
+const valid = { ...EMPTY_FIELDS, name: "Pat Rivers", ministryName: "Grace Chapel", email: "pastor@grace.org", phone: "302-550-8521" };
 
 describe("checkout plans", () => {
   it.each([
@@ -65,12 +66,28 @@ describe("board vote date", () => {
 });
 
 describe("contact fields", () => {
-  it("requires ministry name, a real email and a full phone number", () => {
-    expect(Object.keys(validateCheckout(EMPTY_FIELDS, TODAY)).sort()).toEqual(["email", "ministryName", "phone"]);
+  it("requires your name, ministry name, a real email and a full phone number", () => {
+    expect(Object.keys(validateCheckout(EMPTY_FIELDS, TODAY)).sort()).toEqual(["email", "ministryName", "name", "phone"]);
+    expect(validateCheckout({ ...valid, name: " " }, TODAY).name).toBe("Enter your name.");
     expect(validateCheckout({ ...valid, email: "pastor@grace" }, TODAY).email).toBeTruthy();
     expect(validateCheckout({ ...valid, phone: "550-8521" }, TODAY).phone).toBeTruthy();
     expect(validateCheckout({ ...valid, phone: "call me" }, TODAY).phone).toBeTruthy();
     expect(validateCheckout({ ...valid, phone: "(302) 550-8521" }, TODAY).phone).toBeUndefined();
+  });
+});
+
+describe("text-message consent", () => {
+  it("starts unchecked and is never required to continue", () => {
+    expect(EMPTY_FIELDS.smsConsent).toBe(false);
+    expect(validateCheckout({ ...valid, smsConsent: false }, TODAY)).toEqual({});
+    expect(validateCheckout({ ...valid, smsConsent: true }, TODAY)).toEqual({});
+  });
+
+  it("states rates, STOP and that it is not a condition of purchase", () => {
+    expect(SMS_CONSENT_TEXT).toContain("Text me about completing this checkout and my HLPR plan");
+    expect(SMS_CONSENT_TEXT).toMatch(/message and data rates may apply/i);
+    expect(SMS_CONSENT_TEXT).toContain("Reply STOP to opt out");
+    expect(SMS_CONSENT_TEXT).toContain("Consent is not a condition of purchase");
   });
 });
 

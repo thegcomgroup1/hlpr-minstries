@@ -66,6 +66,7 @@ export function boardVoteDateError(voteDate: string, checkoutDate: string): stri
   return null;
 }
 
+const personName = z.string().trim().min(2, "Enter your name.").max(120, "Use 120 characters or fewer.");
 const ministryName = z.string().trim().min(2, "Enter your ministry name.").max(120, "Use 120 characters or fewer.");
 const email = z.string().trim().min(1, "Enter your email.").email("Enter a valid email, like name@church.org.").max(255);
 const phone = z
@@ -82,9 +83,12 @@ const contactName = z.string().trim().min(2, "Enter the board contact's name.").
 const contactEmail = z.string().trim().min(1, "Enter the board contact's email.").email("Enter a valid email for the board contact.").max(255);
 
 export interface CheckoutFields {
+  name: string;
   ministryName: string;
   email: string;
   phone: string;
+  /** Optional text-message consent. Never preselected and never required. */
+  smsConsent: boolean;
   boardPending: boolean;
   boardVoteDate: string;
   boardContactName: string;
@@ -92,16 +96,18 @@ export interface CheckoutFields {
 }
 
 export const EMPTY_FIELDS: CheckoutFields = {
+  name: "",
   ministryName: "",
   email: "",
   phone: "",
+  smsConsent: false,
   boardPending: false,
   boardVoteDate: "",
   boardContactName: "",
   boardContactEmail: "",
 };
 
-export type FieldName = Exclude<keyof CheckoutFields, "boardPending">;
+export type FieldName = Exclude<keyof CheckoutFields, "boardPending" | "smsConsent">;
 
 const first = (schema: z.ZodTypeAny, value: string) => {
   const result = schema.safeParse(value);
@@ -111,6 +117,7 @@ const first = (schema: z.ZodTypeAny, value: string) => {
 /** Every problem with what was typed, keyed by field. Empty when valid. */
 export function validateCheckout(fields: CheckoutFields, checkoutDate: string): Partial<Record<FieldName, string>> {
   const errors: Partial<Record<FieldName, string>> = {
+    name: first(personName, fields.name),
     ministryName: first(ministryName, fields.ministryName),
     email: first(email, fields.email),
     phone: first(phone, fields.phone),
@@ -123,6 +130,11 @@ export function validateCheckout(fields: CheckoutFields, checkoutDate: string): 
   (Object.keys(errors) as FieldName[]).forEach((k) => errors[k] === undefined && delete errors[k]);
   return errors;
 }
+
+/** Optional text-message consent shown beside the phone field. */
+export const SMS_CONSENT_TEXT =
+  "Text me about completing this checkout and my HLPR plan. Message and data rates may apply. " +
+  "Reply STOP to opt out. Consent is not a condition of purchase.";
 
 export const consentText = (plan: CheckoutPlan, boardPending: boolean, legacy = false) =>
   (legacy ? `${LEGACY_LABEL}. ` : "") +
