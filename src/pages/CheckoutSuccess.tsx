@@ -12,6 +12,7 @@ import { CHECKOUT_STORAGE_KEY } from "./Checkout";
 
 interface VerifiedCheckout {
   paid: boolean;
+  legacy: boolean;
   priceDropDate: string | null;
   status: string | null;
   plan: string | null;
@@ -66,7 +67,7 @@ const CheckoutSuccess = () => {
     }
   }, [data?.paid]);
 
-  const backToCheckout = `/checkout${data?.plan ? `?plan=${data.plan}` : ""}`;
+  const backToCheckout = `/checkout${data?.plan ? `?plan=${data.plan}${data.legacy ? "&legacy=1" : ""}` : ""}`;
 
   return (
     <div className="min-h-screen bg-background">
@@ -133,7 +134,10 @@ const CheckoutSuccess = () => {
             <dl className="mt-8 divide-y divide-border rounded-xl border border-border bg-card text-sm">
               <div className="flex justify-between gap-4 px-5 py-4">
                 <dt className="text-brand-navy-soft">Plan</dt>
-                <dd className="font-semibold text-brand-navy">HLPR {data.planName}</dd>
+                <dd className="text-right font-semibold text-brand-navy">
+                  HLPR {data.planName}
+                  {data.legacy && <span className="block text-xs font-medium text-brand-navy-soft">Legacy quoted pricing</span>}
+                </dd>
               </div>
               <div className="flex justify-between gap-4 px-5 py-4">
                 <dt className="text-brand-navy-soft">Paid today</dt>

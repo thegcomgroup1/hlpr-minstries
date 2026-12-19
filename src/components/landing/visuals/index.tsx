@@ -197,7 +197,7 @@ export const BudgetViz = ({ className = "" }: { className?: string }) => (
     {/* HLPR bar */}
     <text x="40" y="200" fontSize="11" fill="hsl(var(--muted-foreground))" fontFamily="Manrope, sans-serif">HLPR for Ministries</text>
     <rect x="40" y="210" width="76" height="36" rx="8" fill="hsl(var(--brand-navy))" />
-    <text x="124" y="233" fontSize="13" fontWeight="700" fill="hsl(var(--brand-navy))" fontFamily="Manrope, sans-serif">$219/mo</text>
+    <text x="124" y="233" fontSize="13" fontWeight="700" fill="hsl(var(--brand-navy))" fontFamily="Manrope, sans-serif">$228/mo</text>
     {/* Save callout */}
     <rect x="40" y="280" width="400" height="48" rx="10" fill="hsl(var(--brand-navy))" />
     <text x="60" y="310" fontSize="14" fontWeight="700" fill="white" fontFamily="Fraunces, serif">Build included. No separate build fee.</text>

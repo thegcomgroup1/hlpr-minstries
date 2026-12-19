@@ -33,6 +33,7 @@ Deno.serve(async (req) => {
         createStripeClient(env),
         object.subscription,
         plan as PlanId,
+        object.metadata?.pricing === "legacy_quoted",
       );
       console.log("Price drop scheduled:", object.subscription, scheduleId, new Date(dropAt * 1000).toISOString());
     }

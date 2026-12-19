@@ -16,11 +16,12 @@ import {
   BOARD_MAX_DAYS,
   BOARD_MIN_DAYS,
   BOARD_REFUND_TERMS,
-  CHECKOUT_PLANS,
+  LEGACY_LABEL,
   EMPTY_FIELDS,
   consentText,
   getPlan,
   parsePlan,
+  plansFor,
   renewalDisclosure,
   validateCheckout,
   type CheckoutFields,
@@ -84,8 +85,13 @@ const GuaranteeBox = ({ boardPending, className }: { boardPending: boolean; clas
   </div>
 );
 
-const SummaryDetails = ({ plan, boardPending }: { plan: CheckoutPlan; boardPending: boolean }) => (
+const SummaryDetails = ({ plan, boardPending, legacy }: { plan: CheckoutPlan; boardPending: boolean; legacy: boolean }) => (
   <div>
+    {legacy && (
+      <p className="mb-3 inline-block rounded-full bg-brand-navy px-3 py-1 text-xs font-semibold text-brand-navy-foreground" data-testid="legacy-label">
+        {LEGACY_LABEL}
+      </p>
+    )}
     <div className="flex items-start justify-between gap-4">
       <div>
         <p className="font-serif text-lg font-bold text-brand-navy">HLPR {plan.name} plan</p>
@@ -122,7 +128,9 @@ const SummaryDetails = ({ plan, boardPending }: { plan: CheckoutPlan; boardPendi
 const Checkout = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const planId = parsePlan(searchParams.get("plan"));
-  const plan = getPlan(planId);
+  // Unlisted link for prospects who were quoted the earlier prices.
+  const legacy = searchParams.get("legacy") === "1";
+  const plan = getPlan(planId, legacy);
 
   const [fields, setFields] = useState<CheckoutFields>(loadFields);
   const [touched, setTouched] = useState<Partial<Record<FieldName, boolean>>>({});
@@ -201,6 +209,7 @@ const Checkout = () => {
         body: {
           environment: getStripeEnvironment(),
           plan: planId,
+          legacy,
           ministryName: fields.ministryName,
           email: fields.email,
           phone: fields.phone,
@@ -365,7 +374,7 @@ const Checkout = () => {
         </button>
         {summaryOpen && (
           <div id="mobile-summary" className="max-h-[70svh] overflow-y-auto border-t border-border px-4 py-5">
-            <SummaryDetails plan={plan} boardPending={fields.boardPending} />
+            <SummaryDetails plan={plan} boardPending={fields.boardPending} legacy={legacy} />
           </div>
         )}
       </div>
@@ -382,7 +391,7 @@ const Checkout = () => {
               <fieldset disabled={locked}>
                 <legend className="sr-only">Plan</legend>
                 <div className="space-y-3">
-                  {CHECKOUT_PLANS.map((option) => {
+                  {plansFor(legacy).map((option) => {
                     const selected = option.id === planId;
                     return (
                       <label
@@ -493,7 +502,7 @@ const Checkout = () => {
                   className="mt-0.5 h-5 w-5"
                 />
                 <Label htmlFor="consent" className="cursor-pointer text-sm font-normal leading-relaxed text-brand-navy">
-                  {consentText(plan, fields.boardPending)}
+                  {consentText(plan, fields.boardPending, legacy)}
                 </Label>
               </div>
 
@@ -601,7 +610,7 @@ const Checkout = () => {
           <div className="sticky top-0 px-10 py-10">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-brand-navy-soft">Order summary</h2>
             <div className="mt-4">
-              <SummaryDetails plan={plan} boardPending={fields.boardPending} />
+              <SummaryDetails plan={plan} boardPending={fields.boardPending} legacy={legacy} />
             </div>
           </div>
         </aside>

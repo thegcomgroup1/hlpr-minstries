@@ -2,7 +2,7 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3.25.76";
 import { createStripeClient } from "../_shared/stripe.ts";
 import { ensurePriceDropSchedule } from "../_shared/schedule.ts";
-import { LIVE_CHECKOUT_ENABLED, PLANS, type PlanId } from "../_shared/plans.ts";
+import { LIVE_CHECKOUT_ENABLED, PLANS, planFor, type PlanId } from "../_shared/plans.ts";
 
 const bodySchema = z.object({
   environment: z.enum(["sandbox", "live"]),
@@ -46,6 +46,7 @@ Deno.serve(async (req) => {
     const session = await stripe.checkout.sessions.retrieve(sessionId);
     const meta = session.metadata ?? {};
     const planId = (meta.plan in PLANS ? meta.plan : null) as PlanId | null;
+    const legacy = meta.pricing === "legacy_quoted";
     const paid =
       session.status === "complete" &&
       (session.payment_status === "paid" || session.payment_status === "no_payment_required");
@@ -56,7 +57,7 @@ Deno.serve(async (req) => {
     const subscriptionId = typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
     if (paid && planId && subscriptionId) {
       try {
-        const { dropAt } = await ensurePriceDropSchedule(stripe, subscriptionId, planId);
+        const { dropAt } = await ensurePriceDropSchedule(stripe, subscriptionId, planId, legacy);
         priceDropDate = new Date(dropAt * 1000).toISOString();
       } catch (err) {
         console.error("price drop schedule failed:", subscriptionId, err instanceof Error ? err.message : err);
@@ -68,8 +69,9 @@ Deno.serve(async (req) => {
       priceDropDate,
       status: session.status,
       plan: planId,
+      legacy,
       planName: planId ? PLANS[planId].name : null,
-      laterPrice: planId ? PLANS[planId].later : null,
+      laterPrice: planId ? planFor(planId, legacy).later : null,
       amountTotal: session.amount_total,
       currency: session.currency,
       ministryName: meta.ministry_name ?? null,

@@ -22,10 +22,26 @@ export const CHECKOUT_PLANS = PRICING_TIERS.map((tier) => ({
 
 export type CheckoutPlan = (typeof CHECKOUT_PLANS)[number];
 
+// Legacy quoted pricing: the prices prospects were quoted before the current
+// ones. Reached only through the unlisted link /checkout?plan=<plan>&legacy=1,
+// so those quotes are honored exactly. Never link to it from a public page.
+const LEGACY_PRICES: Record<PlanId, { firstYear: number; later: number }> = {
+  foundation: { firstYear: 107, later: 57 },
+  growth: { firstYear: 219, later: 147 },
+  established: { firstYear: 499, later: 349 },
+};
+export const LEGACY_CHECKOUT_PLANS: CheckoutPlan[] = CHECKOUT_PLANS.map((plan) => ({
+  ...plan,
+  ...LEGACY_PRICES[plan.id],
+}));
+export const LEGACY_LABEL = "Legacy quoted pricing";
+
+export const plansFor = (legacy: boolean) => (legacy ? LEGACY_CHECKOUT_PLANS : CHECKOUT_PLANS);
+
 export const parsePlan = (value: string | null | undefined): PlanId =>
   CHECKOUT_PLANS.find((p) => p.id === value?.toLowerCase())?.id ?? DEFAULT_PLAN;
 
-export const getPlan = (id: PlanId): CheckoutPlan => CHECKOUT_PLANS.find((p) => p.id === id)!;
+export const getPlan = (id: PlanId, legacy = false): CheckoutPlan => plansFor(legacy).find((p) => p.id === id)!;
 
 /** Exact checkout terms. Do not reword. */
 export const BOARD_REFUND_TERMS =
@@ -108,7 +124,8 @@ export function validateCheckout(fields: CheckoutFields, checkoutDate: string): 
   return errors;
 }
 
-export const consentText = (plan: CheckoutPlan, boardPending: boolean) =>
+export const consentText = (plan: CheckoutPlan, boardPending: boolean, legacy = false) =>
+  (legacy ? `${LEGACY_LABEL}. ` : "") +
   `I agree to a recurring charge of $${plan.firstYear} per month for the HLPR ${plan.name} plan. ` +
   `It is month-to-month and I can cancel anytime. My price automatically drops to $${plan.later}/mo from month 13.` +
   (boardPending ? ` Board approval is pending: ${BOARD_REFUND_TERMS}` : "");

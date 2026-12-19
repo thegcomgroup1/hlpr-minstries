@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 const canonical = `https://${BUSINESS.domain}/pricing`;
 const title = "Church Website Pricing & Plans | HLPR for Ministries";
 const description =
-  "Compare HLPR's three church website plans — from $107/mo with the build included and no separate build fee — with DIY website builders and traditional agencies.";
+  "Compare HLPR's three church website plans — from $112/mo with the build included and no separate build fee — with DIY website builders and traditional agencies.";
 
 const pricingJsonLd = {
   "@context": "https://schema.org",

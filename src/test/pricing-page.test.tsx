@@ -19,20 +19,20 @@ describe("pricing page", () => {
   it.each([
     {
       name: "Foundation",
-      intro: "$107",
-      later: "$57",
+      intro: "$112",
+      later: "$60",
       included: "Unlimited content updates, done within one business day",
     },
     {
       name: "Growth",
-      intro: "$219",
-      later: "$147",
+      intro: "$228",
+      later: "$153",
       included: "12 branded graphics per month, published to Facebook and Instagram",
     },
     {
       name: "Established",
-      intro: "$499",
-      later: "$349",
+      intro: "$518",
+      later: "$363",
       included: "4 sermons published to YouTube per month from footage you provide",
     },
   ])("shows the $name first-year price, later price, and included service", ({ name, intro, later, included }) => {
@@ -47,8 +47,8 @@ describe("pricing page", () => {
     const markup = renderPage();
     expect(markup).toContain("Build included — no separate build fee");
     expect(markup).not.toContain("one-time build");
-    expect(markup).toContain("$107–$499/month");
-    expect(markup).toContain("your price automatically drops to $57–$349/month");
+    expect(markup).toContain("$112–$518/month");
+    expect(markup).toContain("your price automatically drops to $60–$363/month");
     expect(markup).not.toContain("manually");
   });
 
@@ -59,7 +59,7 @@ describe("pricing page", () => {
     for (const [link, href] of claimLinks) {
       const plan = link.match(/aria-label="Claim (Foundation|Growth|Established) — /)?.[1];
       // Plan-card buttons carry their plan; "Claim your plan" style buttons default to Growth.
-      const generic = !plan || link.includes(`aria-label="Claim Growth — $219/mo"`) && !href.includes("?");
+      const generic = !plan || link.includes(`aria-label="Claim Growth — $228/mo"`) && !href.includes("?");
       expect(href).toBe(generic ? "/checkout" : `/checkout?plan=${plan!.toLowerCase()}`);
     }
     expect(claimLinks.map(([, href]) => href)).toEqual(

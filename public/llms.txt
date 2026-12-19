@@ -1,6 +1,6 @@
 # HLPR for Ministries
 
-> Done-for-you website design, build, and management for churches, podcasts, and digital ministries. Plans from $107/mo with the build included and no separate build fee. Live in 14 days.
+> Done-for-you website design, build, and management for churches, podcasts, and digital ministries. Plans from $112/mo with the build included and no separate build fee. Live in 14 days.
 
 HLPR for Ministries builds modern, mobile-first websites for ministries of all sizes — from local congregations to podcast pastors to digital creator-ministers. Every site is custom-designed, fully managed, and launched in two weeks. If a ministry's board does not approve moving forward, payments made are refunded.
 
@@ -15,7 +15,7 @@ HLPR for Ministries builds modern, mobile-first websites for ministries of all s
 ## Sections on the homepage
 
 - [Portfolio](/#portfolio): Recently launched ministry websites (LifeWork Ministries, Eden Cove, Saved Singles Summit, Dunamis Marketing).
-- [Pricing](/#pricing): Three plans, build included with no separate build fee — Foundation ($107/mo for the first 12 months, then $57/mo), Growth ($219/mo for the first 12 months, then $147/mo), and Established ($499/mo for the first 12 months, then $349/mo).
+- [Pricing](/#pricing): Three plans, build included with no separate build fee — Foundation ($112/mo for the first 12 months, then $60/mo), Growth ($228/mo for the first 12 months, then $153/mo), and Established ($518/mo for the first 12 months, then $363/mo).
 - [How It Works](/#how-it-works): Claim your plan, we build your custom site (with a preview during the build for feedback), live in 14 days, then ongoing management.
 - [Founder](/#founder): Story from Tim Godson, founder of HLPR.
 - [FAQ](/#faq): Questions covering pricing, timeline, content, hosting, digital-only ministries, board approval refunds, and offboarding.

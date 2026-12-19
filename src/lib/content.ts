@@ -22,7 +22,7 @@ export const BUSINESS = {
   tagline: "Church websites that breathe.",
   domain: "ministries.hlpr.io",
   ctaUrl: CHECKOUT_URL,
-  ctaLabel: "Claim Growth — $219/mo",
+  ctaLabel: "Claim Growth — $228/mo",
   ctaLabelShort: "Claim your plan",
   riskReversal:
     "Claim your plan and we start building. Your custom site is live in 14 days, then we manage it for you.",
@@ -43,7 +43,7 @@ export const NAV_LINKS = [
 export const BLOG_CTA = {
   heading: "Ready for a website your ministry is proud of?",
   body: "Claim your plan and we build your custom site, live in 14 days. Build included — no separate build fee.",
-  buttonLabel: "Claim Growth — $219/mo",
+  buttonLabel: "Claim Growth — $228/mo",
 };
 
 export const MINISTRY_PORTFOLIO = [
@@ -308,11 +308,11 @@ export const PRICING_TIERS = [
     name: "Foundation",
     target: "We run your website.",
     anchorPrice: "",
-    price: "$107",
+    price: "$112",
     cadence: "per month for the first 12 months",
-    after: "then $57/mo",
-    buildNote: "Build included — no separate build fee. Your price automatically drops to $57/mo from month 13.",
-    cta: "Claim Foundation — $107/mo",
+    after: "then $60/mo",
+    buildNote: "Build included — no separate build fee. Your price automatically drops to $60/mo from month 13.",
+    cta: "Claim Foundation — $112/mo",
     savings: "",
     mostPopular: false,
     features: [
@@ -329,11 +329,11 @@ export const PRICING_TIERS = [
     name: "Growth",
     target: "We run your website and your social.",
     anchorPrice: "",
-    price: "$219",
+    price: "$228",
     cadence: "per month for the first 12 months",
-    after: "then $147/mo",
-    buildNote: "Build included — no separate build fee. Your price automatically drops to $147/mo from month 13.",
-    cta: "Claim Growth — $219/mo",
+    after: "then $153/mo",
+    buildNote: "Build included — no separate build fee. Your price automatically drops to $153/mo from month 13.",
+    cta: "Claim Growth — $228/mo",
     savings: "",
     mostPopular: true,
     features: [
@@ -350,11 +350,11 @@ export const PRICING_TIERS = [
     name: "Established",
     target: "We run your website, your social, and your video.",
     anchorPrice: "",
-    price: "$499",
+    price: "$518",
     cadence: "per month for the first 12 months",
-    after: "then $349/mo",
-    buildNote: "Build included — no separate build fee. Your price automatically drops to $349/mo from month 13.",
-    cta: "Claim Established — $499/mo",
+    after: "then $363/mo",
+    buildNote: "Build included — no separate build fee. Your price automatically drops to $363/mo from month 13.",
+    cta: "Claim Established — $518/mo",
     savings: "",
     mostPopular: false,
     features: [
@@ -393,8 +393,8 @@ export const PRICING_COMPARISON = [
   {
     name: "HLPR for Ministries",
     eyebrow: "Done for you",
-    price: "$107–$499/month",
-    priceNote: "For the first 12 months. From month 13, your price automatically drops to $57–$349/month. Build included — no separate build fee.",
+    price: "$112–$518/month",
+    priceNote: "For the first 12 months. From month 13, your price automatically drops to $60–$363/month. Build included — no separate build fee.",
     featured: true,
     details: [
       { label: "Your time", value: "About 2–3 hours total, including feedback on a preview during the build." },
@@ -477,7 +477,7 @@ export const FAQS = [
   },
   {
     q: "What does it cost, and is there a build fee?",
-    a: "There is no separate build or setup fee — the build is included in your plan. Foundation is $107/mo for the first 12 months, then $57/mo. Growth is $219/mo for the first 12 months, then $147/mo. Established is $499/mo for the first 12 months, then $349/mo. After 12 monthly payments, your price automatically drops to the lower rate from month 13.",
+    a: "There is no separate build or setup fee — the build is included in your plan. Foundation is $112/mo for the first 12 months, then $60/mo. Growth is $228/mo for the first 12 months, then $153/mo. Established is $518/mo for the first 12 months, then $363/mo. After 12 monthly payments, your price automatically drops to the lower rate from month 13.",
   },
   {
     q: "What happens after I claim my plan?",

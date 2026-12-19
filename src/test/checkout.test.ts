@@ -17,11 +17,21 @@ const valid = { ...EMPTY_FIELDS, ministryName: "Grace Chapel", email: "pastor@gr
 
 describe("checkout plans", () => {
   it.each([
+    ["foundation", 112, 60],
+    ["growth", 228, 153],
+    ["established", 518, 363],
+  ] as const)("%s charges $%i/mo for 12 months, then $%i/mo", (id, firstYear, later) => {
+    expect(getPlan(id)).toMatchObject({ firstYear, later });
+  });
+
+  it.each([
     ["foundation", 107, 57],
     ["growth", 219, 147],
     ["established", 499, 349],
-  ] as const)("%s charges $%i/mo for 12 months, then $%i/mo", (id, firstYear, later) => {
-    expect(getPlan(id)).toMatchObject({ firstYear, later });
+  ] as const)("legacy quoted pricing keeps %s at $%i/mo, then $%i/mo", (id, firstYear, later) => {
+    expect(getPlan(id, true)).toMatchObject({ firstYear, later });
+    expect(consentText(getPlan(id, true), false, true)).toMatch(/^Legacy quoted pricing\. I agree to a recurring charge of \$/);
+    expect(consentText(getPlan(id), false)).not.toContain("Legacy");
   });
 
   it("recommends Growth only and makes it the default", () => {
@@ -68,10 +78,11 @@ describe("disclosures", () => {
   it("states the scheduled automatic price drop from month 13", () => {
     const growth = getPlan("growth");
     const text = `${consentText(growth, true)} ${renewalDisclosure(growth)}`;
-    expect(text).toContain("My price automatically drops to $147/mo from month 13");
-    expect(text).toContain("From month 13, your price automatically drops to $147/mo");
-    expect(text).toContain("$219 today, then $219 each month for the first 12 months");
+    expect(text).toContain("My price automatically drops to $153/mo from month 13");
+    expect(text).toContain("From month 13, your price automatically drops to $153/mo");
+    expect(text).toContain("$228 today, then $228 each month for the first 12 months");
     expect(text).not.toMatch(/manually/i);
+    expect(text).not.toMatch(/processing|fee/i);
   });
 
   it("adds the exact board refund terms only when board approval is pending", () => {

@@ -63,13 +63,13 @@ We sit in category three. Here are our actual numbers so you can compare them ag
 
 [See the full plan breakdown and compare HLPR with DIY tools and agencies →](/pricing)
 
-**Foundation — $107/month for the first 12 months, then $57/month.** We build the site and we run it. Updates, hosting, changes, all of it. You never log in unless you want to.
+**Foundation — $112/month for the first 12 months, then $60/month.** We build the site and we run it. Updates, hosting, changes, all of it. You never log in unless you want to.
 
-**Growth — $219/month for the first 12 months, then $147/month.** Everything in Foundation, plus we run your social. Twelve branded graphics a month across Facebook and Instagram, batched for your approval.
+**Growth — $228/month for the first 12 months, then $153/month.** Everything in Foundation, plus we run your social. Twelve branded graphics a month across Facebook and Instagram, batched for your approval.
 
-**Established — $499/month for the first 12 months, then $349/month.** Everything in Growth, plus video. Four sermon videos and thumbnails a month cut from footage you already record, and a chat widget on the site.
+**Established — $518/month for the first 12 months, then $363/month.** Everything in Growth, plus video. Four sermon videos and thumbnails a month cut from footage you already record, and a chat widget on the site.
 
-Year one on Growth comes to $2,628. Year two is $1,764. Compare that to a pure-monthly service at $300, which is $3,600 every year, forever.
+Year one on Growth comes to $2,736. Year two is $1,836. Compare that to a pure-monthly service at $300, which is $3,600 every year, forever.
 
 The build is included in every plan. There is no separate build or setup fee. After 12 monthly payments, your price automatically drops to the lower rate from month 13.
 

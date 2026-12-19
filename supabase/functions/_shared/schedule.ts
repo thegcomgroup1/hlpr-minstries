@@ -1,5 +1,5 @@
 import type { createStripeClient } from "./stripe.ts";
-import { PLANS, type PlanId } from "./plans.ts";
+import { planFor, type PlanId } from "./plans.ts";
 
 type StripeClient = ReturnType<typeof createStripeClient>;
 
@@ -16,8 +16,9 @@ export async function ensurePriceDropSchedule(
   stripe: StripeClient,
   subscriptionId: string,
   planId: PlanId,
+  legacy: boolean,
 ): Promise<{ scheduleId: string; dropAt: number }> {
-  const plan = PLANS[planId];
+  const plan = planFor(planId, legacy);
   const subscription = await stripe.subscriptions.retrieve(subscriptionId);
 
   let scheduleId = idOf(subscription.schedule);
@@ -37,6 +38,9 @@ export async function ensurePriceDropSchedule(
 
   const later = await stripe.prices.list({ lookup_keys: [plan.laterPriceId] });
   if (!later.data.length) throw new Error(`Price not found: ${plan.laterPriceId}`);
+  if (later.data[0].unit_amount !== plan.later * 100) {
+    throw new Error(`Price ${plan.laterPriceId} is ${later.data[0].unit_amount}, expected ${plan.later * 100}`);
+  }
 
   const first = schedule.phases[0];
   const firstPriceId = idOf(first.items[0].price)!;

@@ -1,7 +1,7 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3.25.76";
 import { createStripeClient } from "../_shared/stripe.ts";
-import { LIVE_CHECKOUT_ENABLED, PLANS } from "../_shared/plans.ts";
+import { LIVE_CHECKOUT_ENABLED, planFor } from "../_shared/plans.ts";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const dayNumber = (iso: string) => Math.round(Date.parse(`${iso}T00:00:00Z`) / 86_400_000);
@@ -10,6 +10,7 @@ const bodySchema = z
   .object({
     environment: z.enum(["sandbox", "live"]),
     plan: z.enum(["foundation", "growth", "established"]),
+    legacy: z.boolean().optional(),
     ministryName: z.string().trim().min(2).max(120),
     email: z.string().trim().toLowerCase().email().max(255),
     phone: z
@@ -82,11 +83,15 @@ Deno.serve(async (req) => {
 
   try {
     const stripe = createStripeClient(input.environment);
-    const plan = PLANS[input.plan];
+    const legacy = input.legacy === true;
+    const plan = planFor(input.plan, legacy);
 
     const prices = await stripe.prices.list({ lookup_keys: [plan.priceId] });
     if (!prices.data.length) throw new Error(`Price not found: ${plan.priceId}`);
     const price = prices.data[0];
+    if (price.unit_amount !== plan.firstYear * 100) {
+      throw new Error(`Price ${plan.priceId} is ${price.unit_amount}, expected ${plan.firstYear * 100}`);
+    }
 
     // Everything HLPR needs to honor the board refund travels with the
     // subscription. The month-13 price drop is scheduled once payment succeeds.
@@ -95,6 +100,9 @@ Deno.serve(async (req) => {
       email: input.email,
       phone: input.phone,
       plan: input.plan,
+      pricing: legacy ? "legacy_quoted" : "standard",
+      monthly_price_usd: String(plan.firstYear),
+      month13_price_usd: String(plan.later),
       price_id: plan.priceId,
       month13_price_id: plan.laterPriceId,
       month13_switch: "scheduled",
@@ -130,6 +138,7 @@ Deno.serve(async (req) => {
     }
 
     const disclosure =
+      (legacy ? "Legacy quoted pricing. " : "") +
       `You pay $${plan.firstYear} today, then $${plan.firstYear} each month for the first 12 months. ` +
       `From month 13, your price automatically drops to $${plan.later}/mo. Month-to-month, cancel anytime.` +
       (input.boardPending

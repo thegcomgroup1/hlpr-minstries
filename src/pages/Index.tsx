@@ -82,13 +82,13 @@ const Index = () => {
         <title>HLPR Ministries — Custom Websites for Ministries</title>
         <meta
           name="description"
-          content="Custom church websites, built and managed for you. Plans from $107/mo with the build included — no separate build fee. Live in 14 days."
+          content="Custom church websites, built and managed for you. Plans from $112/mo with the build included — no separate build fee. Live in 14 days."
         />
         <link rel="canonical" href="https://ministries.hlpr.io/" />
         <meta property="og:title" content="HLPR Ministries — Custom Websites for Ministries" />
         <meta
           property="og:description"
-          content="Custom church websites, built and managed for you. Plans from $107/mo with the build included — no separate build fee. Live in 14 days."
+          content="Custom church websites, built and managed for you. Plans from $112/mo with the build included — no separate build fee. Live in 14 days."
         />
         <meta property="og:url" content="https://ministries.hlpr.io/" />
         <meta property="og:type" content="website" />

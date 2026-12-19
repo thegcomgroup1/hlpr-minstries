@@ -1,13 +1,30 @@
 // Server-side copy of the checkout plans. The amount charged always comes
-// from the price stored in the payment system; these numbers are only used
-// for the disclosure text and metadata.
+// from the price stored in the payment system; create-checkout refuses to
+// open a payment when that price does not match the amount listed here.
+const plan = (name: string, key: string, firstYear: number, later: number) => ({
+  name,
+  priceId: `${key}_first12_monthly`,
+  laterPriceId: `${key}_month13_monthly`,
+  firstYear,
+  later,
+});
+
 export const PLANS = {
-  foundation: { name: "Foundation", priceId: "foundation_first12_monthly", laterPriceId: "foundation_month13_monthly", firstYear: 107, later: 57 },
-  growth: { name: "Growth", priceId: "growth_first12_monthly", laterPriceId: "growth_month13_monthly", firstYear: 219, later: 147 },
-  established: { name: "Established", priceId: "established_first12_monthly", laterPriceId: "established_month13_monthly", firstYear: 499, later: 349 },
+  foundation: plan("Foundation", "foundation", 112, 60),
+  growth: plan("Growth", "growth", 228, 153),
+  established: plan("Established", "established", 518, 363),
+} as const;
+
+// Legacy quoted pricing, honored through the unlisted ?legacy=1 checkout link.
+export const LEGACY_PLANS = {
+  foundation: plan("Foundation", "foundation_legacy", 107, 57),
+  growth: plan("Growth", "growth_legacy", 219, 147),
+  established: plan("Established", "established_legacy", 499, 349),
 } as const;
 
 export type PlanId = keyof typeof PLANS;
+
+export const planFor = (id: PlanId, legacy: boolean) => (legacy ? LEGACY_PLANS : PLANS)[id];
 
 // Go-live switch. Checkout only runs in the test environment until HLPR
 // approves taking real payments; flip this only as part of that go-live.

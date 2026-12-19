@@ -11,6 +11,6 @@
 - [x] Replace the placeholder checkout address with the live GoHighLevel checkout.
 - [x] Build the on-site test checkout at /checkout with a confirmation page.
 - [x] Stage the switch of all claim buttons to the on-site checkout and the automatic month-13 wording (preview only).
-- [ ] Move the whole site and checkout to the new prices (112/60, 228/153, 518/363) with no processing-fee line.
-- [ ] Add the hidden legacy-pricing checkout link (?legacy=1) at the originally quoted prices.
-- [ ] Publish and take live payments (waiting on TJ's approval and the account claim in the Payments tab).
+- [x] Move the whole site and checkout to the new prices (112/60, 228/153, 518/363) with no processing-fee line.
+- [x] Add the hidden legacy-pricing checkout link (?legacy=1) at the originally quoted prices.
+- [ ] Publish and take live payments (waiting on TJ finishing the payment account activation and handing back).
