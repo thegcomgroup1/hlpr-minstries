@@ -1,6 +1,6 @@
 import { Check, Star } from "lucide-react";
 import {
-  CHECKOUT_URL,
+  planCheckoutUrl,
   PRICING_TIERS,
   PRICING_TERMS,
   PRICING_CROSSSELL,
@@ -21,8 +21,8 @@ export const Pricing = ({ showComparisonLink = true }: { showComparisonLink?: bo
           </h2>
           <p className="mt-5 text-lg text-brand-navy-soft leading-relaxed">
             One monthly plan covers the build, design, hosting, updates, and
-            support. No separate build fee, and HLPR manually switches your
-            plan to the lower rate from month 13. No contracts — cancel anytime.
+            support. No separate build fee, and your price automatically drops to
+            the lower rate from month 13. No contracts — cancel anytime.
           </p>
         </div>
 
@@ -90,7 +90,7 @@ export const Pricing = ({ showComparisonLink = true }: { showComparisonLink?: bo
 
               <div className="mt-8">
                 <CtaButton
-                  href={CHECKOUT_URL}
+                  href={planCheckoutUrl(tier.name)}
                   label={tier.cta}
                   size="md"
                   className="w-full"

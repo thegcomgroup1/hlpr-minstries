@@ -4,7 +4,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { StaticRouter } from "react-router-dom/server";
 import { describe, expect, it } from "vitest";
 import PricingPage from "@/pages/PricingPage";
-import { CHECKOUT_URL, FAQS } from "@/lib/content";
+import { FAQS } from "@/lib/content";
 
 const renderPage = () =>
   renderToString(
@@ -39,7 +39,7 @@ describe("pricing page", () => {
     const markup = renderPage();
     expect(markup).toContain(`Claim ${name} — ${intro}/mo`);
     expect(markup).toContain(`then ${later}/mo`);
-    expect(markup).toContain(`HLPR manually switches your plan to ${later}/mo from month 13`);
+    expect(markup).toContain(`Your price automatically drops to ${later}/mo from month 13`);
     expect(markup).toContain(included);
   });
 
@@ -48,15 +48,24 @@ describe("pricing page", () => {
     expect(markup).toContain("Build included — no separate build fee");
     expect(markup).not.toContain("one-time build");
     expect(markup).toContain("$107–$499/month");
-    expect(markup).toContain("HLPR manually switches your plan to $57–$349/month");
-    expect(markup).not.toContain("automatically");
+    expect(markup).toContain("your price automatically drops to $57–$349/month");
+    expect(markup).not.toContain("manually");
   });
 
-  it("sends every claim button to the live checkout and marks Growth as recommended", () => {
+  it("sends every claim button to the on-site checkout with the right plan and marks Growth as recommended", () => {
     const markup = renderPage();
     const claimLinks = [...markup.matchAll(/<a href="([^"]*)"[^>]*aria-label="Claim [^"]*"/g)];
     expect(claimLinks.length).toBeGreaterThanOrEqual(5);
-    for (const [, href] of claimLinks) expect(href).toBe(CHECKOUT_URL);
+    for (const [link, href] of claimLinks) {
+      const plan = link.match(/aria-label="Claim (Foundation|Growth|Established) — /)?.[1];
+      // Plan-card buttons carry their plan; "Claim your plan" style buttons default to Growth.
+      const generic = !plan || link.includes(`aria-label="Claim Growth — $219/mo"`) && !href.includes("?");
+      expect(href).toBe(generic ? "/checkout" : `/checkout?plan=${plan!.toLowerCase()}`);
+    }
+    expect(claimLinks.map(([, href]) => href)).toEqual(
+      expect.arrayContaining(["/checkout?plan=foundation", "/checkout?plan=growth", "/checkout?plan=established"])
+    );
+    expect(markup).not.toContain("links.hlpr.io");
     expect(markup).toContain('id="checkout"');
     expect(markup.match(/Recommended/g)).toHaveLength(1);
   });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHECKOUT_URL } from "@/lib/content";
+import { CHECKOUT_URL, GHL_CHECKOUT_FALLBACK_URL, planCheckoutUrl } from "@/lib/content";
 import {
   BOARD_REFUND_TERMS,
   CHECKOUT_PLANS,
@@ -83,8 +83,15 @@ describe("disclosures", () => {
   });
 });
 
-describe("live site buttons", () => {
-  it("still point at the existing GoHighLevel checkout", () => {
-    expect(CHECKOUT_URL).toBe("https://links.hlpr.io/preview/tqkUghwJ2z6aVo48DmCL");
+describe("site claim buttons", () => {
+  it("go to the on-site checkout, with plan buttons preselecting their plan", () => {
+    expect(CHECKOUT_URL).toBe("/checkout");
+    expect(planCheckoutUrl("Foundation")).toBe("/checkout?plan=foundation");
+    expect(planCheckoutUrl("Growth")).toBe("/checkout?plan=growth");
+    expect(planCheckoutUrl("Established")).toBe("/checkout?plan=established");
+  });
+
+  it("keep the GoHighLevel link as the documented fallback", () => {
+    expect(GHL_CHECKOUT_FALLBACK_URL).toBe("https://links.hlpr.io/preview/tqkUghwJ2z6aVo48DmCL");
   });
 });

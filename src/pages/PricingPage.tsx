@@ -7,7 +7,7 @@ import { Footer } from "@/components/landing/Footer";
 import { CtaButton, PreviewLink } from "@/components/landing/CtaButton";
 import {
   BUSINESS,
-  CHECKOUT_URL,
+  planCheckoutUrl,
   PRICING_COMPARISON,
   PRICING_TIERS,
 } from "@/lib/content";
@@ -35,7 +35,7 @@ const pricingJsonLd = {
     offers: PRICING_TIERS.map((tier) => ({
       "@type": "Offer",
       name: tier.name,
-      url: CHECKOUT_URL,
+      url: new URL(planCheckoutUrl(tier.name), `https://${BUSINESS.domain}`).toString(),
       price: tier.price.replace("$", ""),
       priceCurrency: "USD",
       description: `${tier.target} ${tier.price} ${tier.cadence}, ${tier.after}. Build included, no separate build fee.`,
@@ -80,8 +80,8 @@ const PricingPage = () => {
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-brand-navy-soft">
               Choose the level of help your ministry needs. The build is
-              included in every plan — no separate build fee — and HLPR
-              manually switches your plan to the lower rate from month 13.
+              included in every plan — no separate build fee — and your
+              price automatically drops to the lower rate from month 13.
             </p>
             <div className="mt-8 flex flex-col items-center gap-3">
               <CtaButton

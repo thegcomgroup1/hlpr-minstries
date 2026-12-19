@@ -1,8 +1,17 @@
 // HLPR for Ministries — single source of truth for all landing copy.
 // Edit copy here; components are presentational.
 
+// FALLBACK ONLY. The earlier GoHighLevel checkout, kept so the swap can be
+// undone instantly: set CHECKOUT_URL below to this constant and every claim
+// button on the site goes back to GoHighLevel.
+export const GHL_CHECKOUT_FALLBACK_URL = "https://links.hlpr.io/preview/tqkUghwJ2z6aVo48DmCL";
+
 // Every claim/checkout button on the site reads this one constant.
-export const CHECKOUT_URL = "https://links.hlpr.io/preview/tqkUghwJ2z6aVo48DmCL";
+export const CHECKOUT_URL: string = "/checkout";
+
+/** Checkout link for one plan's button. On the on-site checkout it preselects that plan. */
+export const planCheckoutUrl = (planName: string) =>
+  CHECKOUT_URL.startsWith("/") ? `${CHECKOUT_URL}?plan=${planName.toLowerCase()}` : CHECKOUT_URL;
 
 // Secondary "preview hook" — the video page. Never the primary action.
 export const PREVIEW_LINK = { href: "/preview", label: "See a preview first" };
@@ -302,7 +311,7 @@ export const PRICING_TIERS = [
     price: "$107",
     cadence: "per month for the first 12 months",
     after: "then $57/mo",
-    buildNote: "Build included — no separate build fee. HLPR manually switches your plan to $57/mo from month 13.",
+    buildNote: "Build included — no separate build fee. Your price automatically drops to $57/mo from month 13.",
     cta: "Claim Foundation — $107/mo",
     savings: "",
     mostPopular: false,
@@ -323,7 +332,7 @@ export const PRICING_TIERS = [
     price: "$219",
     cadence: "per month for the first 12 months",
     after: "then $147/mo",
-    buildNote: "Build included — no separate build fee. HLPR manually switches your plan to $147/mo from month 13.",
+    buildNote: "Build included — no separate build fee. Your price automatically drops to $147/mo from month 13.",
     cta: "Claim Growth — $219/mo",
     savings: "",
     mostPopular: true,
@@ -344,7 +353,7 @@ export const PRICING_TIERS = [
     price: "$499",
     cadence: "per month for the first 12 months",
     after: "then $349/mo",
-    buildNote: "Build included — no separate build fee. HLPR manually switches your plan to $349/mo from month 13.",
+    buildNote: "Build included — no separate build fee. Your price automatically drops to $349/mo from month 13.",
     cta: "Claim Established — $499/mo",
     savings: "",
     mostPopular: false,
@@ -362,7 +371,7 @@ export const PRICING_TIERS = [
 ];
 
 export const PRICING_TERMS =
-  "The build is included in every plan — there is no separate build or setup fee. After 12 monthly payments, HLPR manually switches your plan to the lower rate from month 13. Work begins once your first payment clears.";
+  "The build is included in every plan — there is no separate build or setup fee. After 12 monthly payments, your price automatically drops to the lower rate from month 13. Work begins once your first payment clears.";
 
 export const PRICING_CROSSSELL =
   "After your site is live, we also offer email marketing retainers for ministries ready to grow their audience digitally. Ask us about it any time.";
@@ -385,7 +394,7 @@ export const PRICING_COMPARISON = [
     name: "HLPR for Ministries",
     eyebrow: "Done for you",
     price: "$107–$499/month",
-    priceNote: "For the first 12 months. From month 13, HLPR manually switches your plan to $57–$349/month. Build included — no separate build fee.",
+    priceNote: "For the first 12 months. From month 13, your price automatically drops to $57–$349/month. Build included — no separate build fee.",
     featured: true,
     details: [
       { label: "Your time", value: "About 2–3 hours total, including feedback on a preview during the build." },
@@ -468,7 +477,7 @@ export const FAQS = [
   },
   {
     q: "What does it cost, and is there a build fee?",
-    a: "There is no separate build or setup fee — the build is included in your plan. Foundation is $107/mo for the first 12 months, then $57/mo. Growth is $219/mo for the first 12 months, then $147/mo. Established is $499/mo for the first 12 months, then $349/mo. After 12 monthly payments, HLPR manually switches your plan to the lower rate from month 13.",
+    a: "There is no separate build or setup fee — the build is included in your plan. Foundation is $107/mo for the first 12 months, then $57/mo. Growth is $219/mo for the first 12 months, then $147/mo. Established is $499/mo for the first 12 months, then $349/mo. After 12 monthly payments, your price automatically drops to the lower rate from month 13.",
   },
   {
     q: "What happens after I claim my plan?",

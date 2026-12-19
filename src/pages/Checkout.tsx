@@ -11,7 +11,7 @@ import { Switch } from "@/components/ui/switch";
 import { CheckoutHeader } from "@/components/checkout/CheckoutHeader";
 import { StripeEmbeddedCheckout } from "@/components/checkout/StripeEmbeddedCheckout";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
-import { BUSINESS, CHECKOUT_URL } from "@/lib/content";
+import { BUSINESS, GHL_CHECKOUT_FALLBACK_URL } from "@/lib/content";
 import {
   BOARD_MAX_DAYS,
   BOARD_MIN_DAYS,
@@ -330,7 +330,7 @@ const Checkout = () => {
           <h1 className="font-serif text-3xl font-bold text-brand-navy">This checkout isn't open yet.</h1>
           <p className="mt-4 text-brand-navy-soft">You can claim your plan through our current checkout.</p>
           <a
-            href={CHECKOUT_URL}
+            href={GHL_CHECKOUT_FALLBACK_URL}
             className="mt-8 inline-flex min-h-[48px] items-center justify-center rounded-xl bg-brand-amber px-7 py-3 font-bold text-brand-amber-foreground shadow-cta hover:bg-brand-amber-hover"
           >
             {BUSINESS.ctaLabelShort}
