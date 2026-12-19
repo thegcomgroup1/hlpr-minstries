@@ -88,8 +88,8 @@ Deno.serve(async (req) => {
     if (!prices.data.length) throw new Error(`Price not found: ${plan.priceId}`);
     const price = prices.data[0];
 
-    // Everything HLPR needs to honor the board refund and the manual
-    // month-13 switch travels with the subscription.
+    // Everything HLPR needs to honor the board refund travels with the
+    // subscription. The month-13 price drop is scheduled once payment succeeds.
     const metadata: Record<string, string> = {
       ministry_name: input.ministryName,
       email: input.email,
@@ -97,7 +97,7 @@ Deno.serve(async (req) => {
       plan: input.plan,
       price_id: plan.priceId,
       month13_price_id: plan.laterPriceId,
-      month13_switch: "manual",
+      month13_switch: "scheduled",
       board_pending: String(input.boardPending),
       checkout_date: input.checkoutDate,
       consent_at: new Date().toISOString(),
@@ -131,7 +131,7 @@ Deno.serve(async (req) => {
 
     const disclosure =
       `You pay $${plan.firstYear} today, then $${plan.firstYear} each month for the first 12 months. ` +
-      `From month 13, HLPR manually switches your plan to $${plan.later}/mo. Month-to-month, cancel anytime.` +
+      `From month 13, your price automatically drops to $${plan.later}/mo. Month-to-month, cancel anytime.` +
       (input.boardPending
         ? " If the board votes no on or before that board vote date, HLPR cancels and refunds in full all amounts paid under that checkout."
         : "");

@@ -65,12 +65,13 @@ describe("contact fields", () => {
 });
 
 describe("disclosures", () => {
-  it("states the manual month-13 switch and never an automatic one", () => {
+  it("states the scheduled automatic price drop from month 13", () => {
     const growth = getPlan("growth");
     const text = `${consentText(growth, true)} ${renewalDisclosure(growth)}`;
-    expect(text).toContain("HLPR manually switches my plan to $147/mo from month 13");
+    expect(text).toContain("My price automatically drops to $147/mo from month 13");
+    expect(text).toContain("From month 13, your price automatically drops to $147/mo");
     expect(text).toContain("$219 today, then $219 each month for the first 12 months");
-    expect(text).not.toMatch(/automatic/i);
+    expect(text).not.toMatch(/manually/i);
   });
 
   it("adds the exact board refund terms only when board approval is pending", () => {

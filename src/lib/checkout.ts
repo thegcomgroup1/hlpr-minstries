@@ -16,7 +16,7 @@ export const CHECKOUT_PLANS = PRICING_TIERS.map((tier) => ({
   recommended: tier.mostPopular,
   /** Monthly price for the first 12 months, in dollars. */
   firstYear: dollars(tier.price),
-  /** Monthly price HLPR manually switches the plan to from month 13. */
+  /** Monthly price the plan drops to, on a schedule, from month 13. */
   later: dollars(tier.after),
 }));
 
@@ -110,9 +110,9 @@ export function validateCheckout(fields: CheckoutFields, checkoutDate: string): 
 
 export const consentText = (plan: CheckoutPlan, boardPending: boolean) =>
   `I agree to a recurring charge of $${plan.firstYear} per month for the HLPR ${plan.name} plan. ` +
-  `It is month-to-month and I can cancel anytime. HLPR manually switches my plan to $${plan.later}/mo from month 13.` +
+  `It is month-to-month and I can cancel anytime. My price automatically drops to $${plan.later}/mo from month 13.` +
   (boardPending ? ` Board approval is pending: ${BOARD_REFUND_TERMS}` : "");
 
 export const renewalDisclosure = (plan: CheckoutPlan) =>
   `You pay $${plan.firstYear} today, then $${plan.firstYear} each month for the first 12 months. ` +
-  `From month 13, HLPR manually switches your plan to $${plan.later}/mo. Cancel anytime.`;
+  `From month 13, your price automatically drops to $${plan.later}/mo. Cancel anytime.`;

@@ -12,6 +12,7 @@ import { CHECKOUT_STORAGE_KEY } from "./Checkout";
 
 interface VerifiedCheckout {
   paid: boolean;
+  priceDropDate: string | null;
   status: string | null;
   plan: string | null;
   planName: string | null;
@@ -143,8 +144,11 @@ const CheckoutSuccess = () => {
               <div className="flex justify-between gap-4 px-5 py-4">
                 <dt className="text-brand-navy-soft">Renewal</dt>
                 <dd className="max-w-[60%] text-right text-brand-navy">
-                  Same amount monthly for the first 12 months. HLPR manually switches your plan to $
-                  {data.laterPrice}/mo from month 13. Cancel anytime.
+                  Same amount monthly for the first 12 months. From month 13
+                  {data.priceDropDate
+                    ? ` (${new Date(data.priceDropDate).toLocaleDateString("en-US", { dateStyle: "long" })})`
+                    : ""}
+                  , your price automatically drops to ${data.laterPrice}/mo. Cancel anytime.
                 </dd>
               </div>
               {data.boardPending && (

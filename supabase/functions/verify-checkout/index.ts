@@ -1,6 +1,7 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3.25.76";
 import { createStripeClient } from "../_shared/stripe.ts";
+import { ensurePriceDropSchedule } from "../_shared/schedule.ts";
 import { LIVE_CHECKOUT_ENABLED, PLANS, type PlanId } from "../_shared/plans.ts";
 
 const bodySchema = z.object({
@@ -49,8 +50,22 @@ Deno.serve(async (req) => {
       session.status === "complete" &&
       (session.payment_status === "paid" || session.payment_status === "no_payment_required");
 
+    // Normally the payment event has already scheduled the month-13 price
+    // drop; this makes sure of it and reads the date.
+    let priceDropDate: string | null = null;
+    const subscriptionId = typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
+    if (paid && planId && subscriptionId) {
+      try {
+        const { dropAt } = await ensurePriceDropSchedule(stripe, subscriptionId, planId);
+        priceDropDate = new Date(dropAt * 1000).toISOString();
+      } catch (err) {
+        console.error("price drop schedule failed:", subscriptionId, err instanceof Error ? err.message : err);
+      }
+    }
+
     return json({
       paid,
+      priceDropDate,
       status: session.status,
       plan: planId,
       planName: planId ? PLANS[planId].name : null,

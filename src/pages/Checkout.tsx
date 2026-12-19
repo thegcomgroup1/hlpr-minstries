@@ -62,6 +62,28 @@ const Section = ({ title, children, id }: { title: string; children: ReactNode; 
   </section>
 );
 
+const GuaranteeBox = ({ boardPending, className }: { boardPending: boolean; className?: string }) => (
+  <div className={cn("rounded-xl border border-brand-navy/20 bg-background p-4", className)} data-testid="guarantee">
+    <h3 className="text-sm font-bold text-brand-navy">Our guarantee</h3>
+    <ul className="mt-3 space-y-2.5 text-sm text-brand-navy-soft">
+      <li className="flex items-start gap-2.5">
+        <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-navy" aria-hidden />
+        <span>
+          <span className="font-semibold text-brand-navy">Board-approval guarantee.</span>{" "}
+          {boardPending ? "" : "Board approval pending? Add your board vote date at checkout. "}
+          {BOARD_REFUND_TERMS}
+        </span>
+      </li>
+      {["Build included — no separate build fee", "Live in 14 days", "Month-to-month, cancel anytime"].map((line) => (
+        <li key={line} className="flex items-start gap-2.5">
+          <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-navy" aria-hidden />
+          <span>{line}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
 const SummaryDetails = ({ plan, boardPending }: { plan: CheckoutPlan; boardPending: boolean }) => (
   <div>
     <div className="flex items-start justify-between gap-4">
@@ -90,22 +112,10 @@ const SummaryDetails = ({ plan, boardPending }: { plan: CheckoutPlan; boardPendi
     </dl>
 
     <p className="mt-4 rounded-lg bg-brand-navy/5 px-3 py-2.5 text-sm leading-snug text-brand-navy">
-      HLPR manually switches your plan to ${plan.later}/mo from month 13.
+      Your price automatically drops to ${plan.later}/mo from month 13.
     </p>
 
-    <ul className="mt-5 space-y-2.5 text-sm text-brand-navy-soft">
-      {[
-        "Build included — no separate build fee",
-        "Live in 14 days",
-        "Month-to-month, cancel anytime",
-        ...(boardPending ? ["Board approval pending: full refund if the board votes no by the vote date"] : []),
-      ].map((line) => (
-        <li key={line} className="flex items-start gap-2.5">
-          <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-navy" aria-hidden />
-          <span>{line}</span>
-        </li>
-      ))}
-    </ul>
+    <GuaranteeBox boardPending={boardPending} className="mt-5" />
   </div>
 );
 
@@ -269,6 +279,41 @@ const Checkout = () => {
     );
   };
 
+  const payHint = canSubmit
+    ? "Next: enter your card in the secure payment form."
+    : `To continue: ${[
+        ...missing.map((k) => FIELD_LABELS[k].toLowerCase()),
+        ...(consent ? [] : ["check the agreement box"]),
+      ].join(" · ")}`;
+
+  // The same button sits under the form on desktop and in the sticky bar on phones.
+  const payButton = (hintId: string) => (
+    <button
+      type="submit"
+      form="checkout-form"
+      disabled={!canSubmit || status === "creating"}
+      aria-describedby={`${hintId} renewal-disclosure`}
+      className={cn(
+        "inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-xl px-6 text-lg font-bold tracking-tight",
+        "bg-brand-amber text-brand-amber-foreground shadow-cta transition-colors hover:bg-brand-amber-hover",
+        "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-amber/40",
+        "disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none disabled:hover:bg-brand-amber"
+      )}
+    >
+      {status === "creating" ? (
+        <>
+          <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
+          Opening secure payment…
+        </>
+      ) : (
+        <>
+          <Lock className="h-5 w-5" aria-hidden />
+          Claim {plan.name} — ${plan.firstYear} today
+        </>
+      )}
+    </button>
+  );
+
   const head = (
     <Helmet>
       <title>{`Secure checkout | ${BUSINESS.name}`}</title>
@@ -326,13 +371,13 @@ const Checkout = () => {
       </div>
 
       <div className="mx-auto grid max-w-6xl lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
-        <main className="px-4 py-8 sm:px-8 sm:py-10 lg:pr-12">
+        <main className={cn("px-4 py-8 sm:px-8 sm:py-10 lg:pr-12", status !== "payment" && "pb-36 lg:pb-10")}>
           <h1 className="font-serif text-2xl font-bold text-brand-navy sm:text-3xl">Claim your plan</h1>
           <p className="mt-2 text-sm text-brand-navy-soft">
             Build included, live in 14 days. Takes about two minutes.
           </p>
 
-          <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-8">
+          <form id="checkout-form" onSubmit={handleSubmit} noValidate className="mt-8 space-y-8">
             <Section title="1. Choose your plan" id="plan-heading">
               <fieldset disabled={locked}>
                 <legend className="sr-only">Plan</legend>
@@ -372,9 +417,10 @@ const Checkout = () => {
                           <span className="block font-serif text-lg font-bold text-brand-navy">
                             ${option.firstYear}/mo
                           </span>
-                          <span className="block text-xs text-brand-navy-soft">
-                            ${option.later}/mo from month 13
+                          <span className="block text-sm font-semibold text-brand-navy">
+                            then ${option.later}/mo
                           </span>
+                          <span className="block text-xs text-brand-navy-soft">from month 13</span>
                         </span>
                       </label>
                     );
@@ -461,39 +507,12 @@ const Checkout = () => {
               )}
 
               {status !== "payment" && (
-                <>
-                  <button
-                    type="submit"
-                    disabled={!canSubmit || status === "creating"}
-                    aria-describedby="pay-requirements renewal-disclosure"
-                    className={cn(
-                      "mt-5 inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-xl px-6 text-lg font-bold tracking-tight",
-                      "bg-brand-amber text-brand-amber-foreground shadow-cta transition-colors hover:bg-brand-amber-hover",
-                      "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-amber/40",
-                      "disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none disabled:hover:bg-brand-amber"
-                    )}
-                  >
-                    {status === "creating" ? (
-                      <>
-                        <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
-                        Opening secure payment…
-                      </>
-                    ) : (
-                      <>
-                        <Lock className="h-5 w-5" aria-hidden />
-                        Claim {plan.name} — ${plan.firstYear} today
-                      </>
-                    )}
-                  </button>
+                <div className="mt-5 hidden lg:block">
+                  {payButton("pay-requirements")}
                   <p id="pay-requirements" aria-live="polite" className="mt-2 text-center text-sm text-brand-navy-soft">
-                    {canSubmit
-                      ? "Next: enter your card in the secure payment form."
-                      : `To continue: ${[
-                          ...missing.map((k) => FIELD_LABELS[k].toLowerCase()),
-                          ...(consent ? [] : ["check the agreement box"]),
-                        ].join(" · ")}`}
+                    {payHint}
                   </p>
-                </>
+                </div>
               )}
 
               <p id="renewal-disclosure" className="mt-4 text-sm leading-relaxed text-brand-navy" data-testid="renewal-disclosure">
@@ -534,6 +553,8 @@ const Checkout = () => {
                 </p>
               )}
 
+              <GuaranteeBox boardPending={fields.boardPending} className="mt-6 lg:hidden" />
+
               <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-border pt-5 text-xs font-medium text-brand-navy-soft">
                 {[
                   "Secure Stripe checkout",
@@ -561,6 +582,16 @@ const Checkout = () => {
             </Section>
           </form>
         </main>
+
+        {/* Phone: sticky continue/pay bar */}
+        {status !== "payment" && (
+          <div className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-background/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur lg:hidden">
+            {payButton("pay-requirements-mobile")}
+            <p id="pay-requirements-mobile" aria-live="polite" className="mt-1.5 text-center text-xs text-brand-navy-soft">
+              {payHint}
+            </p>
+          </div>
+        )}
 
         {/* Desktop: sticky order summary */}
         <aside
