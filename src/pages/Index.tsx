@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { StickyNav } from "@/components/landing/StickyNav";
 import { Hero } from "@/components/landing/Hero";
+import { ProofRow } from "@/components/landing/ProofRow";
 import { SocialProofBar } from "@/components/landing/SocialProofBar";
 import { PainPointSection } from "@/components/landing/PainPointSection";
 import { RiskReversalStrip } from "@/components/landing/RiskReversalStrip";
@@ -10,6 +11,7 @@ import { HowItWorks } from "@/components/landing/HowItWorks";
 import { MinistryPortfolio } from "@/components/landing/MinistryPortfolio";
 import { FounderSection } from "@/components/landing/FounderSection";
 import { Pricing } from "@/components/landing/Pricing";
+import { BoardPacket } from "@/components/landing/BoardPacket";
 import { FudStrip } from "@/components/landing/FudStrip";
 import { FinalCtaBand } from "@/components/landing/FinalCtaBand";
 import { FAQ } from "@/components/landing/FAQ";
@@ -79,16 +81,16 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>HLPR Ministries — Custom Websites for Ministries</title>
+        <title>HLPR Ministries — Custom Church Website, Live in 14 Days</title>
         <meta
           name="description"
-          content="Custom church websites, built and managed for you. Plans from $112/mo with the build included — no separate build fee. Live in 14 days."
+          content="Custom church website, live in 14 days — $228/mo first 12 months, then $153/mo, build included. Book 15 minutes with Tim Godson, HLPR Ministries."
         />
         <link rel="canonical" href="https://ministries.hlpr.io/" />
-        <meta property="og:title" content="HLPR Ministries — Custom Websites for Ministries" />
+        <meta property="og:title" content="HLPR Ministries — Custom Church Website, Live in 14 Days" />
         <meta
           property="og:description"
-          content="Custom church websites, built and managed for you. Plans from $112/mo with the build included — no separate build fee. Live in 14 days."
+          content="Custom church website, live in 14 days — $228/mo first 12 months, then $153/mo, build included. Book 15 minutes with Tim Godson, HLPR Ministries."
         />
         <meta property="og:url" content="https://ministries.hlpr.io/" />
         <meta property="og:type" content="website" />
@@ -97,10 +99,10 @@ const Index = () => {
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="HLPR Ministries — custom websites for ministries, live in 14 days" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="HLPR Ministries — Custom Websites for Ministries" />
+        <meta name="twitter:title" content="HLPR Ministries — Custom Church Website, Live in 14 Days" />
         <meta
           name="twitter:description"
-          content="Custom church websites, built and managed for you. Build included, live in 14 days."
+          content="Custom church website, live in 14 days — $228/mo first 12 months, then $153/mo, build included. Book 15 minutes with Tim Godson, HLPR Ministries."
         />
         <meta name="twitter:image" content={OG_IMAGE} />
         <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
@@ -111,6 +113,7 @@ const Index = () => {
       <StickyNav />
       <main id="main">
         <Hero />
+        <ProofRow />
         <SocialProofBar />
         <PainPointSection />
         <RiskReversalStrip />
@@ -120,6 +123,7 @@ const Index = () => {
         <MinistryPortfolio />
         <FounderSection />
         <Pricing />
+        <BoardPacket />
         <FudStrip />
         <FinalCtaBand />
         <FAQ />

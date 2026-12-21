@@ -5,7 +5,7 @@ import {
   PRICING_TERMS,
   PRICING_CROSSSELL,
 } from "@/lib/content";
-import { CtaButton, PreviewLink } from "./CtaButton";
+import { PreviewLink, SecondaryCtaButton } from "./CtaButton";
 import { cn } from "@/lib/utils";
 
 export const Pricing = ({ showComparisonLink = true }: { showComparisonLink?: boolean }) => {
@@ -89,7 +89,7 @@ export const Pricing = ({ showComparisonLink = true }: { showComparisonLink?: bo
               </ul>
 
               <div className="mt-8">
-                <CtaButton
+                <SecondaryCtaButton
                   href={planCheckoutUrl(tier.name)}
                   label={tier.cta}
                   size="md"

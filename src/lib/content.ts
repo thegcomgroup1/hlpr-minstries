@@ -4,6 +4,16 @@
 // GoHighLevel remains the documented fallback if the on-site checkout must be closed.
 export const GHL_CHECKOUT_FALLBACK_URL = "https://links.hlpr.io/preview/tqkUghwJ2z6aVo48DmCL";
 
+// Single editable location for booking and social links.
+export const BOOK_15_URL =
+  "mailto:tim@hlpr.io?subject=Book%2015%20minutes%20%E2%80%94%20HLPR%20Ministries";
+export const BOOK_15_LABEL = "Book 15 minutes with Tim";
+export const FACEBOOK_URL =
+  "https://www.facebook.com/p/HLPR-Solutions-61585121903659/";
+
+export const GROWTH_PRICE_CLARITY =
+  "Growth: $228/mo for the first 12 months, then $153/mo automatically. Build included. Live in 14 days. Month-to-month — cancel anytime.";
+
 // Every claim/checkout button reads this constant. All six live plan variants
 // are verified, so public buttons use the on-site, plan-specific checkout.
 export const CHECKOUT_URL = "/checkout";

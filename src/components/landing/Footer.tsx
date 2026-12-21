@@ -1,5 +1,5 @@
-import { Linkedin } from "lucide-react";
-import { BUSINESS, NAV_LINKS, PREVIEW_LINK } from "@/lib/content";
+import { Facebook, Linkedin } from "lucide-react";
+import { BUSINESS, FACEBOOK_URL, NAV_LINKS, PREVIEW_LINK } from "@/lib/content";
 import { resetConsent } from "@/lib/consent";
 import hlprLogo from "@/assets/hlpr-logo.png";
 
@@ -27,13 +27,25 @@ export const Footer = () => {
               Done-for-you church website design, build, & management. Modern,
               mobile-first sites live in 14 days, fully managed forever.
             </p>
-            <a
-              href="#"
-              aria-label="HLPR for Ministries on LinkedIn"
-              className="mt-5 inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-navy hover:bg-brand-navy-soft transition-colors"
-            >
-              <Linkedin className="h-4 w-4 text-brand-cream" aria-hidden />
-            </a>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <a
+                href="#"
+                aria-label="HLPR for Ministries on LinkedIn"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-navy hover:bg-brand-navy-soft transition-colors"
+              >
+                <Linkedin className="h-4 w-4 text-brand-cream" aria-hidden />
+              </a>
+              <a
+                href={FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="HLPR on Facebook"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-brand-navy px-4 text-sm font-medium text-brand-cream hover:bg-brand-navy-soft transition-colors"
+              >
+                <Facebook className="h-4 w-4 text-brand-cream" aria-hidden />
+                <span>Facebook</span>
+              </a>
+            </div>
           </div>
 
           <nav

@@ -1,6 +1,13 @@
 import { Check } from "lucide-react";
-import { BUSINESS, HERO, VIDEO } from "@/lib/content";
-import { CtaButton, PreviewLink } from "./CtaButton";
+import {
+  BOOK_15_LABEL,
+  BOOK_15_URL,
+  BUSINESS,
+  GROWTH_PRICE_CLARITY,
+  HERO,
+  VIDEO,
+} from "@/lib/content";
+import { CtaButton, PreviewLink, SecondaryCtaButton } from "./CtaButton";
 import { VideoPlayer } from "./VideoPlayer";
 
 export const Hero = () => {
@@ -26,9 +33,28 @@ export const Hero = () => {
               <VideoPlayer id={VIDEO.id} title={VIDEO.title} className="rounded-lg" />
             </div>
 
-            <div className="mt-4 flex flex-col items-center gap-2 sm:flex-row sm:gap-5">
-              <CtaButton href={BUSINESS.ctaUrl} label={BUSINESS.ctaLabel} size="lg" />
+            <div className="mt-4 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+              <CtaButton href={BOOK_15_URL} label={BOOK_15_LABEL} size="lg" className="w-full sm:w-auto" />
+              <SecondaryCtaButton
+                href={BUSINESS.ctaUrl}
+                label={BUSINESS.ctaLabel}
+                size="lg"
+                className="w-full sm:w-auto"
+              />
+            </div>
+
+            <p className="mt-3 max-w-2xl text-xs leading-relaxed text-brand-navy-soft sm:text-sm">
+              {GROWTH_PRICE_CLARITY}
+            </p>
+
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
               <PreviewLink />
+              <a
+                href="#board-packet"
+                className="text-sm font-semibold text-brand-navy underline underline-offset-4 transition-colors hover:text-brand-blue"
+              >
+                For your board →
+              </a>
             </div>
 
             <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-brand-navy-soft sm:text-sm">

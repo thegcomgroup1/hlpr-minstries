@@ -131,3 +131,23 @@
   .text-balance { text-wrap: balance; }
   .font-signature { font-family: 'Caveat', cursive; }
 }
+
+@media print {
+  body > #root header,
+  body > #root footer,
+  body > #root main > section:not(#board-packet) {
+    display: none !important;
+  }
+
+  #board-packet {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: white !important;
+  }
+
+  #board-packet-card {
+    margin-top: 0 !important;
+    border: 1px solid hsl(215 20% 80%) !important;
+    box-shadow: none !important;
+  }
+}

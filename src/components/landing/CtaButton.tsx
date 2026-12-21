@@ -67,6 +67,65 @@ export const CtaButton = ({
   );
 };
 
+interface SecondaryCtaButtonProps extends CtaButtonProps {
+  onDark?: boolean;
+}
+
+/**
+ * Secondary outline button for claim/checkout actions alongside the primary booking CTA.
+ */
+export const SecondaryCtaButton = ({
+  href,
+  label,
+  size = "lg",
+  className,
+  ariaLabel,
+  onDark = false,
+}: SecondaryCtaButtonProps) => {
+  const sizes = {
+    md: "px-5 py-3 text-sm sm:text-base",
+    lg: "px-6 py-4 text-base sm:text-lg",
+    xl: "px-7 py-5 text-lg sm:text-xl",
+  };
+
+  const handleClick = () => {
+    try {
+      window.fbq?.("track", "Lead");
+      window.gtag?.("event", "generate_lead", {
+        value: 0,
+        currency: "USD",
+        transport_type: "beacon",
+      });
+    } catch (err) {
+      console.warn("Tracking error (non-blocking):", err);
+    }
+  };
+
+  const external = /^https?:\/\//.test(href);
+
+  return (
+    <a
+      href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      onClick={handleClick}
+      aria-label={ariaLabel ?? label}
+      className={cn(
+        "group inline-flex items-center justify-center gap-2 rounded-xl border-2 font-bold tracking-tight",
+        "transition-all duration-200 ease-out min-h-[44px]",
+        onDark
+          ? "border-brand-cream/70 text-brand-cream hover:bg-brand-cream hover:text-brand-navy focus-visible:ring-brand-cream/40"
+          : "border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-brand-navy-foreground focus-visible:ring-brand-navy/30",
+        "focus-visible:outline-none focus-visible:ring-4",
+        sizes[size],
+        className
+      )}
+    >
+      <span>{label}</span>
+      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+    </a>
+  );
+};
+
 /** The secondary preview hook shown beside claim buttons. Never a primary action. */
 export const PreviewLink = ({
   onDark = false,

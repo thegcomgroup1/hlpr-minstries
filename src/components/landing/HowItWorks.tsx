@@ -1,6 +1,12 @@
 import { CreditCard, Hammer, Rocket } from "lucide-react";
-import { HOW_IT_WORKS, BUSINESS } from "@/lib/content";
-import { CtaButton } from "./CtaButton";
+import {
+  BOOK_15_LABEL,
+  BOOK_15_URL,
+  BUSINESS,
+  GROWTH_PRICE_CLARITY,
+  HOW_IT_WORKS,
+} from "@/lib/content";
+import { CtaButton, SecondaryCtaButton } from "./CtaButton";
 
 const ICONS = [CreditCard, Hammer, Rocket];
 
@@ -48,9 +54,17 @@ export const HowItWorks = () => {
         </div>
 
         <div className="mt-12 flex flex-col items-center text-center">
-          <CtaButton href={BUSINESS.ctaUrl} label={BUSINESS.ctaLabel} size="lg" />
-          <p className="mt-3 text-xs text-brand-navy-soft">
-            {BUSINESS.riskReversalShort}
+          <div className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+            <CtaButton href={BOOK_15_URL} label={BOOK_15_LABEL} size="lg" className="w-full sm:w-auto" />
+            <SecondaryCtaButton
+              href={BUSINESS.ctaUrl}
+              label={BUSINESS.ctaLabel}
+              size="lg"
+              className="w-full sm:w-auto"
+            />
+          </div>
+          <p className="mt-3 max-w-2xl text-xs leading-relaxed text-brand-navy-soft sm:text-sm">
+            {GROWTH_PRICE_CLARITY}
           </p>
         </div>
       </div>

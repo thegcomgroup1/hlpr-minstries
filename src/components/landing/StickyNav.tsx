@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { BUSINESS, NAV_LINKS } from "@/lib/content";
+import { BOOK_15_LABEL, BOOK_15_URL, BUSINESS, NAV_LINKS } from "@/lib/content";
 import { CtaButton } from "./CtaButton";
 import { cn } from "@/lib/utils";
 import hlprLogo from "@/assets/hlpr-logo.png";
@@ -53,7 +53,14 @@ export const StickyNav = () => {
           </nav>
 
           <div className="flex items-center gap-3">
-            <CtaButton href={BUSINESS.ctaUrl} label={BUSINESS.ctaLabelShort} size="md" className="hidden sm:inline-flex" />
+            <a
+              href={BUSINESS.ctaUrl}
+              aria-label={BUSINESS.ctaLabelShort}
+              className="hidden sm:inline-flex text-sm font-semibold text-brand-navy underline underline-offset-4 hover:text-brand-blue transition-colors"
+            >
+              {BUSINESS.ctaLabelShort}
+            </a>
+            <CtaButton href={BOOK_15_URL} label={BOOK_15_LABEL} size="md" className="hidden sm:inline-flex" />
             <button
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -81,8 +88,16 @@ export const StickyNav = () => {
                 {l.label}
               </a>
             ))}
-            <div className="sm:hidden pt-2">
-              <CtaButton href={BUSINESS.ctaUrl} label={BUSINESS.ctaLabel} size="md" className="w-full" />
+            <div className="sm:hidden pt-2 flex flex-col gap-3">
+              <CtaButton href={BOOK_15_URL} label={BOOK_15_LABEL} size="md" className="w-full" />
+              <a
+                href={BUSINESS.ctaUrl}
+                aria-label={BUSINESS.ctaLabelShort}
+                onClick={() => setOpen(false)}
+                className="text-center text-sm font-semibold text-brand-navy underline underline-offset-4 py-2"
+              >
+                {BUSINESS.ctaLabelShort}
+              </a>
             </div>
           </nav>
         )}

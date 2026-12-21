@@ -1,5 +1,11 @@
-import { BUSINESS, FINAL_CTA } from "@/lib/content";
-import { CtaButton, PreviewLink } from "./CtaButton";
+import {
+  BOOK_15_LABEL,
+  BOOK_15_URL,
+  BUSINESS,
+  FINAL_CTA,
+  GROWTH_PRICE_CLARITY,
+} from "@/lib/content";
+import { CtaButton, PreviewLink, SecondaryCtaButton } from "./CtaButton";
 import { StainedGlassArch } from "./visuals";
 
 export const FinalCtaBand = () => {
@@ -26,9 +32,18 @@ export const FinalCtaBand = () => {
           {FINAL_CTA.sub}
         </p>
         <div className="mt-9 flex flex-col items-center gap-3">
-          <CtaButton href={BUSINESS.ctaUrl} label={BUSINESS.ctaLabel} size="xl" />
-          <p className="text-xs text-brand-cream/90">
-            {BUSINESS.riskReversalShort}
+          <div className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+            <CtaButton href={BOOK_15_URL} label={BOOK_15_LABEL} size="xl" className="w-full sm:w-auto" />
+            <SecondaryCtaButton
+              href={BUSINESS.ctaUrl}
+              label={BUSINESS.ctaLabel}
+              size="lg"
+              onDark
+              className="w-full sm:w-auto"
+            />
+          </div>
+          <p className="max-w-2xl text-xs leading-relaxed text-brand-cream/90 sm:text-sm">
+            {GROWTH_PRICE_CLARITY}
           </p>
           <PreviewLink onDark />
         </div>

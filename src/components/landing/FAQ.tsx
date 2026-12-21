@@ -4,8 +4,14 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { FAQS, BUSINESS } from "@/lib/content";
-import { CtaButton } from "./CtaButton";
+import {
+  BOOK_15_LABEL,
+  BOOK_15_URL,
+  BUSINESS,
+  FAQS,
+  GROWTH_PRICE_CLARITY,
+} from "@/lib/content";
+import { CtaButton, SecondaryCtaButton } from "./CtaButton";
 
 export const FAQ = () => {
   return (
@@ -50,9 +56,17 @@ export const FAQ = () => {
             Email tim@hlpr.io or text 302-550-8521 — we&apos;re glad to help.
           </p>
           <div className="mt-6 inline-flex flex-col items-center gap-3">
-            <CtaButton href={BUSINESS.ctaUrl} label={BUSINESS.ctaLabel} size="lg" />
-            <p className="text-xs text-brand-navy-soft">
-              {BUSINESS.riskReversalShort}
+            <div className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+              <CtaButton href={BOOK_15_URL} label={BOOK_15_LABEL} size="lg" className="w-full sm:w-auto" />
+              <SecondaryCtaButton
+                href={BUSINESS.ctaUrl}
+                label={BUSINESS.ctaLabel}
+                size="lg"
+                className="w-full sm:w-auto"
+              />
+            </div>
+            <p className="max-w-2xl text-xs leading-relaxed text-brand-navy-soft sm:text-sm">
+              {GROWTH_PRICE_CLARITY}
             </p>
           </div>
         </div>
