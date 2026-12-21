@@ -1,5 +1,6 @@
 import { Check, Star } from "lucide-react";
 import {
+  OFFERS,
   planCheckoutUrl,
   PRICING_TIERS,
   PRICING_TERMS,
@@ -102,6 +103,15 @@ export const Pricing = ({ showComparisonLink = true }: { showComparisonLink?: bo
             </div>
           ))}
         </div>
+
+        <ul className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2">
+          {OFFERS.map((offer) => (
+            <li key={offer.title} className="rounded-xl border border-border bg-card p-5 shadow-soft">
+              <p className="font-serif text-lg font-bold text-brand-navy">{offer.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-brand-navy-soft">{offer.body}</p>
+            </li>
+          ))}
+        </ul>
 
         <p className="mt-10 max-w-3xl mx-auto text-center text-sm font-medium text-brand-navy">
           {PRICING_TERMS}

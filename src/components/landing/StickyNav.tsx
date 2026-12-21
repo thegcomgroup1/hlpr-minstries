@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { BOOK_15_LABEL, BOOK_15_URL, BUSINESS, NAV_LINKS } from "@/lib/content";
+import { BOOK_CALL_LABEL, BOOK_CALL_URL, BUSINESS, NAV_LINKS } from "@/lib/content";
 import { CtaButton } from "./CtaButton";
 import { cn } from "@/lib/utils";
 import hlprLogo from "@/assets/hlpr-logo.png";
@@ -60,7 +60,7 @@ export const StickyNav = () => {
             >
               {BUSINESS.ctaLabelShort}
             </a>
-            <CtaButton href={BOOK_15_URL} label={BOOK_15_LABEL} size="md" className="hidden sm:inline-flex" />
+            <CtaButton href={BOOK_CALL_URL} label={BOOK_CALL_LABEL} size="md" className="hidden sm:inline-flex" />
             <button
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -89,7 +89,7 @@ export const StickyNav = () => {
               </a>
             ))}
             <div className="sm:hidden pt-2 flex flex-col gap-3">
-              <CtaButton href={BOOK_15_URL} label={BOOK_15_LABEL} size="md" className="w-full" />
+              <CtaButton href={BOOK_CALL_URL} label={BOOK_CALL_LABEL} size="md" className="w-full" />
               <a
                 href={BUSINESS.ctaUrl}
                 aria-label={BUSINESS.ctaLabelShort}

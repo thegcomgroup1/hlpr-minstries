@@ -4,7 +4,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { StaticRouter } from "react-router-dom/server";
 import { describe, expect, it } from "vitest";
 import PricingPage from "@/pages/PricingPage";
-import { CHECKOUT_URL, FAQS, planCheckoutUrl } from "@/lib/content";
+import { CHECKOUT_URL, FAQS, GHL_CHECKOUT_FALLBACK_URL, planCheckoutUrl } from "@/lib/content";
 
 const renderPage = () =>
   renderToString(
@@ -63,7 +63,7 @@ describe("pricing page", () => {
     expect(markup).toContain('href="/checkout?plan=foundation"');
     expect(markup).toContain('href="/checkout?plan=growth"');
     expect(markup).toContain('href="/checkout?plan=established"');
-    expect(markup).not.toContain("links.hlpr.io");
+    expect(markup).not.toContain(GHL_CHECKOUT_FALLBACK_URL);
     expect(markup).toContain('id="checkout"');
     expect(markup.match(/Recommended/g)).toHaveLength(1);
   });

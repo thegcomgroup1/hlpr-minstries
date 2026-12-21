@@ -5,14 +5,26 @@
 export const GHL_CHECKOUT_FALLBACK_URL = "https://links.hlpr.io/preview/tqkUghwJ2z6aVo48DmCL";
 
 // Single editable location for booking and social links.
-export const BOOK_15_URL =
-  "mailto:tim@hlpr.io?subject=Book%2015%20minutes%20%E2%80%94%20HLPR%20Ministries";
-export const BOOK_15_LABEL = "Book 15 minutes with Tim";
+export const BOOK_CALL_URL =
+  "https://links.hlpr.io/widget/bookings/hlpr-founder-strategy-call-1";
+export const BOOK_CALL_LABEL = "Book a call with Tim (30 min)";
 export const FACEBOOK_URL =
   "https://www.facebook.com/p/HLPR-Solutions-61585121903659/";
 
 export const GROWTH_PRICE_CLARITY =
   "Growth: $228/mo for the first 12 months, then $153/mo automatically. Build included. Live in 14 days. Month-to-month — cancel anytime.";
+
+// The two standing offers. The board wording mirrors the checkout terms — do not broaden it.
+export const ZERO_FEE_GIVING = "Zero-fee giving — keep 100% of every gift.";
+export const BOARD_VOTE_PROTECTION =
+  "Board vote-no protection: add your board vote date at checkout; if your board votes no on or before that date, we refund in full everything paid under that checkout.";
+export const OFFERS = [
+  { title: "Zero-fee giving", body: "Keep 100% of every gift." },
+  {
+    title: "Board vote-no protection",
+    body: "Add your board vote date at checkout; if your board votes no on or before that date, we refund in full everything paid under that checkout.",
+  },
+];
 
 // Every claim/checkout button reads this constant. All six live plan variants
 // are verified, so public buttons use the on-site, plan-specific checkout.
@@ -57,14 +69,6 @@ export const BLOG_CTA = {
 
 export const MINISTRY_PORTFOLIO = [
   {
-    id: "lifework",
-    name: "LifeWork Ministries",
-    niche: "Counseling & Teaching",
-    tagline: "Transforming Lives Through Faith & Purpose",
-    description:
-      "A counseling, teaching, & sponsorship ministry empowering individuals & families to discover their God-given purpose. Full e-commerce, donations, & ministry pages.",
-  },
-  {
     id: "eden-cove",
     name: "Eden Cove",
     niche: "Sacred Farm Retreat",
@@ -79,14 +83,6 @@ export const MINISTRY_PORTFOLIO = [
     tagline: "Presence. Purpose. Passion. Power.",
     description:
       "A ministry empowering Christian singles to live purposefully while waiting on God's timing. Event registration, summit promotion, & community-focused design.",
-  },
-  {
-    id: "dunamis",
-    name: "Dunamis Marketing",
-    niche: "Agency Partner",
-    tagline: "We Help Purpose-Driven Brands Grow, Scale, & Multiply Their Impact",
-    description:
-      "A faith-based marketing agency that does radio, TV, & media outreach for ministries. They refer churches to HLPR, we built their digital presence.",
   },
 ];
 
@@ -328,7 +324,7 @@ export const PRICING_TIERS = [
       "A custom site built around your ministry, not a template",
       "Mobile-first, because that's where your visitors are",
       "Service times, location, and a plan-your-visit form that reaches your inbox",
-      "One-tap giving connected to whatever platform you already use",
+      "Zero-fee giving — keep 100% of every gift",
       "Secure hosting, SSL, daily backups, and security patching",
       "Unlimited content updates, done within one business day",
       "Search setup so your ministry is findable by name",
@@ -491,6 +487,10 @@ export const FAQS = [
   {
     q: "What happens after I claim my plan?",
     a: "We kick off as soon as your first payment clears. We design and build your custom site, show you a preview during the build so you can tell us what to change, and launch within 14 days. After that we handle hosting, updates, and ongoing management for you.",
+  },
+  {
+    q: "Do you take a percentage of our online giving?",
+    a: "No. Every plan includes zero-fee giving — keep 100% of every gift.",
   },
   {
     q: "What if our board doesn't approve?",

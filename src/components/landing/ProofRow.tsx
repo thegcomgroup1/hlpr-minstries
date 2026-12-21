@@ -11,7 +11,7 @@ export const ProofRow = () => {
           <span>Founder-led: Tim Godson</span>
           <span className="text-brand-cream/40" aria-hidden>•</span>
           <span>
-            Recent builds live now: LifeWork Ministries • Eden Cove • Saved Singles Summit • Dunamis Marketing
+            Recent builds live now: Eden Cove • Saved Singles Summit
           </span>
           <span className="text-brand-cream/40" aria-hidden>•</span>
           <a

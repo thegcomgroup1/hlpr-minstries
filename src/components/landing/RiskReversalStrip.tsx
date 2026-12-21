@@ -1,9 +1,10 @@
 import { Clock, CreditCard, ShieldCheck } from "lucide-react";
 import {
-  BOOK_15_LABEL,
-  BOOK_15_URL,
+  BOOK_CALL_LABEL,
+  BOOK_CALL_URL,
   BUSINESS,
   GROWTH_PRICE_CLARITY,
+  OFFERS,
 } from "@/lib/content";
 import { CtaButton, PreviewLink, SecondaryCtaButton } from "./CtaButton";
 
@@ -36,10 +37,21 @@ export const RiskReversalStrip = () => {
                 </li>
               ))}
             </ul>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+              {OFFERS.map((offer) => (
+                <li
+                  key={offer.title}
+                  className="rounded-xl border border-brand-cream/20 bg-brand-cream/5 p-4"
+                >
+                  <p className="font-serif text-lg font-bold text-brand-amber">{offer.title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-brand-cream/90">{offer.body}</p>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="lg:col-span-5 lg:text-right">
             <div className="flex flex-col gap-3 sm:flex-row sm:justify-start lg:flex-col lg:items-end">
-              <CtaButton href={BOOK_15_URL} label={BOOK_15_LABEL} size="lg" />
+              <CtaButton href={BOOK_CALL_URL} label={BOOK_CALL_LABEL} size="lg" />
               <SecondaryCtaButton
                 href={BUSINESS.ctaUrl}
                 label={BUSINESS.ctaLabel}

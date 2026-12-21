@@ -84,13 +84,13 @@ const Index = () => {
         <title>HLPR Ministries — Custom Church Website, Live in 14 Days</title>
         <meta
           name="description"
-          content="Custom church website, live in 14 days — $228/mo first 12 months, then $153/mo, build included. Book 15 minutes with Tim Godson, HLPR Ministries."
+          content="Custom church website, live in 14 days — $228/mo first 12 months, then $153/mo, build included. Book a 30-minute call with Tim Godson, HLPR Ministries."
         />
         <link rel="canonical" href="https://ministries.hlpr.io/" />
         <meta property="og:title" content="HLPR Ministries — Custom Church Website, Live in 14 Days" />
         <meta
           property="og:description"
-          content="Custom church website, live in 14 days — $228/mo first 12 months, then $153/mo, build included. Book 15 minutes with Tim Godson, HLPR Ministries."
+          content="Custom church website, live in 14 days — $228/mo first 12 months, then $153/mo, build included. Book a 30-minute call with Tim Godson, HLPR Ministries."
         />
         <meta property="og:url" content="https://ministries.hlpr.io/" />
         <meta property="og:type" content="website" />
@@ -102,7 +102,7 @@ const Index = () => {
         <meta name="twitter:title" content="HLPR Ministries — Custom Church Website, Live in 14 Days" />
         <meta
           name="twitter:description"
-          content="Custom church website, live in 14 days — $228/mo first 12 months, then $153/mo, build included. Book 15 minutes with Tim Godson, HLPR Ministries."
+          content="Custom church website, live in 14 days — $228/mo first 12 months, then $153/mo, build included. Book a 30-minute call with Tim Godson, HLPR Ministries."
         />
         <meta name="twitter:image" content={OG_IMAGE} />
         <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>

@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import {
-  BOOK_15_LABEL,
-  BOOK_15_URL,
+  BOOK_CALL_LABEL,
+  BOOK_CALL_URL,
   BUSINESS,
   GROWTH_PRICE_CLARITY,
   HERO,
@@ -34,7 +34,7 @@ export const Hero = () => {
             </div>
 
             <div className="mt-4 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
-              <CtaButton href={BOOK_15_URL} label={BOOK_15_LABEL} size="lg" className="w-full sm:w-auto" />
+              <CtaButton href={BOOK_CALL_URL} label={BOOK_CALL_LABEL} size="lg" className="w-full sm:w-auto" />
               <SecondaryCtaButton
                 href={BUSINESS.ctaUrl}
                 label={BUSINESS.ctaLabel}

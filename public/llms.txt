@@ -14,7 +14,7 @@ HLPR for Ministries builds modern, mobile-first websites for ministries of all s
 
 ## Sections on the homepage
 
-- [Portfolio](/#portfolio): Recently launched ministry websites (LifeWork Ministries, Eden Cove, Saved Singles Summit, Dunamis Marketing).
+- [Portfolio](/#portfolio): Recently launched ministry websites (Eden Cove, Saved Singles Summit).
 - [Pricing](/#pricing): Three plans, build included with no separate build fee — Foundation ($112/mo for the first 12 months, then $60/mo), Growth ($228/mo for the first 12 months, then $153/mo), and Established ($518/mo for the first 12 months, then $363/mo).
 - [How It Works](/#how-it-works): Claim your plan, we build your custom site (with a preview during the build for feedback), live in 14 days, then ongoing management.
 - [Founder](/#founder): Story from Tim Godson, founder of HLPR.
@@ -22,6 +22,7 @@ HLPR for Ministries builds modern, mobile-first websites for ministries of all s
 
 ## Optional
 
+- [Book a call with Tim (30 min)](https://links.hlpr.io/widget/bookings/hlpr-founder-strategy-call-1): 30-minute call with founder Tim Godson.
 - [Claim a plan](/checkout): Choose Foundation, Growth, or Established.
 
 ## Blog

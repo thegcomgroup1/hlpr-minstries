@@ -1,8 +1,10 @@
 import { Printer } from "lucide-react";
 import {
-  BOOK_15_LABEL,
-  BOOK_15_URL,
+  BOOK_CALL_LABEL,
+  BOARD_VOTE_PROTECTION,
+  BOOK_CALL_URL,
   planCheckoutUrl,
+  ZERO_FEE_GIVING,
 } from "@/lib/content";
 import { CtaButton, SecondaryCtaButton } from "./CtaButton";
 
@@ -23,12 +25,11 @@ const SUMMARY_ROWS = [
   },
   {
     label: "Terms",
-    value:
-      "Month-to-month — cancel anytime. If board approval is pending at checkout, check the board-pending box with your vote date (7–45 days) for a full refund if the board votes no.",
+    value: `Month-to-month — cancel anytime. ${ZERO_FEE_GIVING} ${BOARD_VOTE_PROTECTION} The vote date must be 7–45 days from checkout.`,
   },
   {
     label: "Next step",
-    value: "15-minute call with Tim Godson",
+    value: "30-minute call with Tim Godson",
   },
   {
     label: "Contact",
@@ -92,7 +93,7 @@ export const BoardPacket = () => {
               <Printer className="h-4 w-4" aria-hidden />
               <span>Print / save board packet</span>
             </button>
-            <CtaButton href={BOOK_15_URL} label={BOOK_15_LABEL} size="md" />
+            <CtaButton href={BOOK_CALL_URL} label={BOOK_CALL_LABEL} size="md" />
             <SecondaryCtaButton
               href={planCheckoutUrl("Growth")}
               label="Claim Growth"

@@ -1,6 +1,6 @@
 import {
-  BOOK_15_LABEL,
-  BOOK_15_URL,
+  BOOK_CALL_LABEL,
+  BOOK_CALL_URL,
   BUSINESS,
   FINAL_CTA,
   GROWTH_PRICE_CLARITY,
@@ -33,7 +33,7 @@ export const FinalCtaBand = () => {
         </p>
         <div className="mt-9 flex flex-col items-center gap-3">
           <div className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
-            <CtaButton href={BOOK_15_URL} label={BOOK_15_LABEL} size="xl" className="w-full sm:w-auto" />
+            <CtaButton href={BOOK_CALL_URL} label={BOOK_CALL_LABEL} size="xl" className="w-full sm:w-auto" />
             <SecondaryCtaButton
               href={BUSINESS.ctaUrl}
               label={BUSINESS.ctaLabel}

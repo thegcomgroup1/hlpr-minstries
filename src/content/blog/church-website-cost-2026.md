@@ -96,6 +96,6 @@ For most ministries reading this, the middle option is the answer. The question 
 
 ## How we work
 
-You claim a plan and we start building. During the build we show you a preview of your actual church's site, with your name and your photos, and you tell us what to change. If your board doesn't approve moving forward, we refund the payments you've made.
+You claim a plan and we start building. During the build we show you a preview of your actual church's site, with your name and your photos, and you tell us what to change. If your board still needs to vote, add your board vote date at checkout; if your board votes no on or before that date, we refund in full everything paid under that checkout.
 
 Sites go live in fourteen days.

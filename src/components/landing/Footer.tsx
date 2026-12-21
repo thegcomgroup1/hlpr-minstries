@@ -1,5 +1,5 @@
-import { Facebook, Linkedin } from "lucide-react";
-import { BUSINESS, FACEBOOK_URL, NAV_LINKS, PREVIEW_LINK } from "@/lib/content";
+import { Facebook } from "lucide-react";
+import { BOOK_CALL_LABEL, BOOK_CALL_URL, BUSINESS, FACEBOOK_URL, NAV_LINKS, PREVIEW_LINK } from "@/lib/content";
 import { resetConsent } from "@/lib/consent";
 import hlprLogo from "@/assets/hlpr-logo.png";
 
@@ -28,13 +28,6 @@ export const Footer = () => {
               mobile-first sites live in 14 days, fully managed forever.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <a
-                href="#"
-                aria-label="HLPR for Ministries on LinkedIn"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-navy hover:bg-brand-navy-soft transition-colors"
-              >
-                <Linkedin className="h-4 w-4 text-brand-cream" aria-hidden />
-              </a>
               <a
                 href={FACEBOOK_URL}
                 target="_blank"
@@ -80,6 +73,16 @@ export const Footer = () => {
                 Contact
               </p>
               <ul className="mt-4 space-y-2.5">
+                <li>
+                  <a
+                    href={BOOK_CALL_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-brand-blue transition-colors"
+                  >
+                    {BOOK_CALL_LABEL}
+                  </a>
+                </li>
                 <li>
                   <a href={BUSINESS.ctaUrl} className="hover:text-brand-blue transition-colors">
                     {BUSINESS.ctaLabelShort}

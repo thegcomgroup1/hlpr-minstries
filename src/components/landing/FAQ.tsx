@@ -5,8 +5,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import {
-  BOOK_15_LABEL,
-  BOOK_15_URL,
+  BOOK_CALL_LABEL,
+  BOOK_CALL_URL,
   BUSINESS,
   FAQS,
   GROWTH_PRICE_CLARITY,
@@ -57,7 +57,7 @@ export const FAQ = () => {
           </p>
           <div className="mt-6 inline-flex flex-col items-center gap-3">
             <div className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
-              <CtaButton href={BOOK_15_URL} label={BOOK_15_LABEL} size="lg" className="w-full sm:w-auto" />
+              <CtaButton href={BOOK_CALL_URL} label={BOOK_CALL_LABEL} size="lg" className="w-full sm:w-auto" />
               <SecondaryCtaButton
                 href={BUSINESS.ctaUrl}
                 label={BUSINESS.ctaLabel}

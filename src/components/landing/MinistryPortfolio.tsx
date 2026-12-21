@@ -1,23 +1,17 @@
 import { Sparkles } from "lucide-react";
 import { MINISTRY_PORTFOLIO, FOUNDING_PARTNER } from "@/lib/content";
 import { BrowserFrame } from "./visuals/BrowserFrame";
-import lifeworkImg from "@/assets/portfolio/lifework.png";
 import edenCoveImg from "@/assets/portfolio/eden-cove.png";
 import savedSinglesImg from "@/assets/portfolio/saved-singles.png";
-import dunamisImg from "@/assets/portfolio/dunamis.png";
 
 const PORTFOLIO_IMAGES: Record<string, string> = {
-  lifework: lifeworkImg,
   "eden-cove": edenCoveImg,
   "saved-singles": savedSinglesImg,
-  dunamis: dunamisImg,
 };
 
 const PORTFOLIO_URLS: Record<string, string> = {
-  lifework: "lifeworkministries.com",
   "eden-cove": "edencove.org",
   "saved-singles": "savedsinglessummit.com",
-  dunamis: "dunamismarketing.com",
 };
 
 export const MinistryPortfolio = () => {
@@ -56,11 +50,11 @@ export const MinistryPortfolio = () => {
             Real ministries. Real sites. Live now.
           </h2>
           <p className="mt-5 text-lg text-brand-navy-soft leading-relaxed">
-            A glimpse at sites we've shipped for ministries, retreats, &amp; faith-driven agencies in the last year. Different visions, different audiences, same standard of craft.
+            A glimpse at sites we've shipped for ministries &amp; retreats. Different visions, different audiences, same standard of craft.
           </p>
         </div>
 
-        {/* 2x2 portfolio grid */}
+        {/* Two-up portfolio grid */}
         <ul className="mt-12 grid sm:grid-cols-2 gap-6 lg:gap-8">
           {MINISTRY_PORTFOLIO.map((p) => {
             return (

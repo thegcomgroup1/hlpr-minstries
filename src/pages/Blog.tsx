@@ -54,7 +54,7 @@ const Blog = () => {
         <section className="bg-background py-12 sm:py-16 lg:py-20">
           <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-12">
             {posts.length === 0 ? (
-              <p className="text-brand-navy-soft">New articles coming soon.</p>
+              null
             ) : (
               <ul className="grid gap-6 sm:gap-8">
                 {posts.map((post) => (
