@@ -478,7 +478,7 @@ export const FAQS = [
   },
   {
     q: "How does onboarding work? Who hosts the site? What happens to our existing content?",
-    a: "We host everything (hosting included in your monthly fee). After your kickoff call, we migrate any existing sermons, episodes, photos, & content you want to keep, set up your domain (we'll handle the DNS), connect your giving & CRM tools, & launch. Your old site stays live until your new one is approved & ready to go.",
+    a: "We host everything (hosting included in your monthly fee). After your kickoff call, we migrate any existing sermons, episodes, photos, & content you want to keep, set up your domain (we'll handle the DNS), set up your zero-fee giving (keep 100% of every gift) & connect your CRM tools, & launch. Your old site stays live until your new one is approved & ready to go.",
   },
   {
     q: "What does it cost, and is there a build fee?",
