@@ -12,7 +12,7 @@ export const SocialProofBar = () => {
         <div className="flex flex-col items-center text-center gap-4">
           <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-brand-navy-soft">
             <ShieldCheck className="h-4 w-4 text-brand-navy" aria-hidden />
-            Verified partner of
+            Built with
           </div>
           <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:gap-x-10">
             {VENDOR_PARTNERS.map((p) => (
